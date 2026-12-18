@@ -1,0 +1,55 @@
+Run directory: logs/verify_all/run-20261218T100317Z-30987
+
+== 0-hashes
+   -> 0-hashes: PASSED
+
+== 1-counts
+N(C6)=10442880  N(2C3)=9072000  N(bowtie)=12096000
+   -> 1-counts: PASSED
+
+== 2-layouts
+VALID layouts
+   -> 2-layouts: PASSED
+
+== 3-certificates
+VALID certs
+   -> 3-certificates: PASSED
+
+== 4-constructions
+VALID constructions
+   -> 4-constructions: PASSED
+
+== 5-hand-proofs
+VALID hand
+   -> 5-hand-proofs: PASSED
+
+== 5b-manuscript
+VALID manuscript
+   -> 5b-manuscript: PASSED
+
+== 5c-lean-regeneration
+identical
+   -> 5c-lean-regeneration: PASSED
+
+== 6-controls
+VALID controls
+   -> 6-controls: PASSED
+
+== 7-lean
+VALID lean
+   -> 7-lean: PASSED
+
+== 8-hashes-after
+   -> 8-hashes-after: PASSED
+
+== 9-final-validation
+VALID final: counts layouts certs constructions hand manuscript controls lean
+   -> 9-final-validation: PASSED
+
+ALL REQUIRED CHECKS PASSED.  (Lean stage: PASSED)
+Theorem: an arrangement of 13 lines with exactly 24 triple points exists over a field K
+if and only if char K = 7 (layout 184) or char K = 11 (layout 192).
+(The computations above support the theorem together with the written arguments of manuscript
+ Sections 2, 5 and 6, which are not machine-checked.)
+Summary: logs/verify_all/run-20261218T100317Z-30987/SUMMARY.json
+exit 0

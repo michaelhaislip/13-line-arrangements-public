@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Thirteen lines with twenty-four triple points: manuscript, Lean formalization and verification package"
+version: "1.0.0"
+date-released: "2026-12-18"
+authors:
+  - family-names: "Haislip"
+    given-names: "Michael"
+    affiliation: "Independent researcher"
+repository-code: "https://github.com/michaelhaislip/13-line-arrangements-public"
+license: "MIT"
+license-url: "https://github.com/michaelhaislip/13-line-arrangements-public/blob/v1.0.0/LICENSING.md"
+abstract: >-
+  Over a field K there is an arrangement of 13 lines in the projective plane with exactly
+  24 triple points if and only if char K is 7 or 11; in each case it is unique up to
+  projective equivalence and relabelling. With the bound of Kühne, Szemberg and
+  Tutaj-Gasińska this gives T_3(13) = 24. The theorem is formalized in Lean 4 with Mathlib
+  and kernel-checked. Research initiated and coordinated by Michael Haislip; mathematics,
+  code, formalization and text produced by the AI system Claude (Anthropic).
+keywords:
+  - line arrangement
+  - triple points
+  - orchard problem
+  - matroid realizability
+  - partial triple system
+  - positive characteristic
+  - computer-assisted proof
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: article
+  title: "Thirteen lines with twenty-four triple points exist exactly in characteristics 7 and 11"
+  authors:
+    - family-names: "Haislip"
+      given-names: "Michael"
+  year: 2026
+  url: "https://github.com/michaelhaislip/13-line-arrangements-public"
+  notes: "Version 1.0.0. Not peer reviewed. AI-generated content; see the AI disclosure."
+references:
+  - type: article
+    title: "Line arrangements with many triple points"
+    authors:
+      - family-names: "Kühne"
+        given-names: "Lukas"
+      - family-names: "Szemberg"
+        given-names: "Tomasz"
+      - family-names: "Tutaj-Gasińska"
+        given-names: "Halszka"
+    journal: "Rendiconti del Circolo Matematico di Palermo Series 2"
+    volume: 73
+    start: 2501
+    end: 2512
+    year: 2024
+    doi: "10.1007/s12215-024-01047-x"

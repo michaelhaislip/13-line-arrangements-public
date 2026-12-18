@@ -1,0 +1,600 @@
+start 2026-12-18T09:06:46Z
+TL/Poly.lean:133:55: warning: This simp argument is unused:
+  Alg.mk'_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ex.eval, Ex.fold, ringAlg, Alg.mk'_add, Alg.mk'_neg, Alg.mk'_term] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:133:68: warning: This simp argument is unused:
+  Alg.mk'_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ex.eval, Ex.fold, ringAlg, Alg.mk'_add, Alg.mk'_mul, Alg.mk'_term] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:133:81: warning: This simp argument is unused:
+  Alg.mk'_term
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ex.eval, Ex.fold, ringAlg, Alg.mk'_add, Alg.mk'_mul, Alg.mk'_neg] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:136:42: warning: This simp argument is unused:
+  Alg.mk'_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ex.eval, Ex.fold, ringAlg, Alg.mk'_mul, Alg.mk'_neg, Alg.mk'_term] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:136:68: warning: This simp argument is unused:
+  Alg.mk'_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ex.eval, Ex.fold, ringAlg, Alg.mk'_add, Alg.mk'_mul, Alg.mk'_term] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:136:81: warning: This simp argument is unused:
+  Alg.mk'_term
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ex.eval, Ex.fold, ringAlg, Alg.mk'_add, Alg.mk'_mul, Alg.mk'_neg] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:139:42: warning: This simp argument is unused:
+  Alg.mk'_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ex.eval, Ex.fold, ringAlg, Alg.mk'_mul, Alg.mk'_neg, Alg.mk'_term] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:139:55: warning: This simp argument is unused:
+  Alg.mk'_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ex.eval, Ex.fold, ringAlg, Alg.mk'_add, Alg.mk'_neg, Alg.mk'_term] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:139:81: warning: This simp argument is unused:
+  Alg.mk'_term
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ex.eval, Ex.fold, ringAlg, Alg.mk'_add, Alg.mk'_mul, Alg.mk'_neg] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:226:42: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pow_zero, mul_one, h0] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Poly.lean:259:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Poly.lean:335:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Poly.lean:355:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Poly.lean:346:39: warning: Unused tactic linter: `push_cast at hb ⊢` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:88:57: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+TL/Plan.lean:91:57: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+TL/Plan.lean:94:79: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+TL/Plan.lean:95:74: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+TL/Plan.lean:126:0: warning: automatically included section variable(s) unused in theorem `TL.V3.ext'`:
+  [CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+TL/Plan.lean:198:155: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:199:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:199:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:200:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:200:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:201:132: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:201:155: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:202:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:203:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:203:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:204:132: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:204:155: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:205:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:205:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:206:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Plan.lean:198:124: warning: Unused tactic linter: `ring1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:198:155: warning: Unused tactic linter: `linear_combination -h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:199:41: warning: Unused tactic linter: `linear_combination h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:199:64: warning: Unused tactic linter: `linear_combination -h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:200:41: warning: Unused tactic linter: `linear_combination h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:200:64: warning: Unused tactic linter: `linear_combination -h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:201:132: warning: Unused tactic linter: `linear_combination h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:201:155: warning: Unused tactic linter: `linear_combination -h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:202:33: warning: Unused tactic linter: `ring1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:202:64: warning: Unused tactic linter: `linear_combination -h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:203:41: warning: Unused tactic linter: `linear_combination h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:203:64: warning: Unused tactic linter: `linear_combination -h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:204:132: warning: Unused tactic linter: `linear_combination h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:204:155: warning: Unused tactic linter: `linear_combination -h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:205:41: warning: Unused tactic linter: `linear_combination h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:205:64: warning: Unused tactic linter: `linear_combination -h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:206:33: warning: Unused tactic linter: `ring1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Plan.lean:206:64: warning: Unused tactic linter: `linear_combination -h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Realize.lean:148:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Realize.lean:155:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:191:40: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+TL/Realize.lean:197:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Realize.lean:197:52: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+TL/Realize.lean:203:40: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:206:41: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+TL/Realize.lean:212:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Realize.lean:218:40: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:148:38: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Step.apply, upd, kA_cross]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Realize.lean:197:40: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Step.apply, upd, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Realize.lean:212:40: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Step.apply, upd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Realize.lean:199:81: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Realize.lean:214:81: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TL/Realize.lean:199:77: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Realize.lean:199:81: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Realize.lean:214:77: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Realize.lean:214:81: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Realize.lean:308:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Realize.lean:308:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:308:49: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:308:71: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:309:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:309:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:309:50: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:308:15: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg (Ne.symm hab), if_neg (Ne.symm hac), if_neg (Ne.symm hbc), if_neg (Ne.symm had),
+    if_neg (Ne.symm hbd), if_neg (Ne.symm hcd)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Realize.lean:315:42: warning: This simp argument is unused:
+  r1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Δ, r2, r3, detR, dotR, crossR]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Realize.lean:314:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TL/Realize.lean:314:76: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Realize.lean:315:19: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Realize.lean:315:24: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Realize.lean:315:75: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Realize.lean:338:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Realize.lean:341:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Realize.lean:341:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:344:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Realize.lean:344:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:344:56: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:347:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Realize.lean:347:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:347:56: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:347:68: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Realize.lean:338:32: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frameTbl, upd, ed]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Realize.lean:341:32: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frameTbl, upd, if_neg hcd, ec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Realize.lean:344:32: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frameTbl, upd, if_neg hbd, if_neg hbc, eb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Realize.lean:347:32: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frameTbl, upd, if_neg had, if_neg hab, if_neg hac, ea]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Cert.lean:43:4: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Cert.lean:298:43: warning: This simp argument is unused:
+  ringAlg_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Mexpr, Alg.prod, Alg.one, ringAlg_term, pow_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Main.lean:112:51: warning: This simp argument is unused:
+  decide_eq_true_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bne_iff_ne, ne_eq, Bool.or_eq_true] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:63:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Uniq.lean:63:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:63:49: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:63:71: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:64:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:64:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:64:50: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:48:15: warning: This simp argument is unused:
+  G
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Gmap, V3.mk.injEq, div_eq_zero_iff] at h0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:63:15: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg (Ne.symm hab), if_neg (Ne.symm hac), if_neg (Ne.symm hbc), if_neg (Ne.symm had),
+    if_neg (Ne.symm hbd), if_neg (Ne.symm hcd)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:66:43: warning: This simp argument is unused:
+  G
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Gmap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:70:42: warning: This simp argument is unused:
+  r1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Δ, r2, r3, detR, dotR, crossR]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:69:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TL/Uniq.lean:69:76: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Uniq.lean:70:19: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Uniq.lean:70:24: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Uniq.lean:70:75: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TL/Uniq.lean:95:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Uniq.lean:98:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Uniq.lean:98:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:101:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Uniq.lean:101:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:101:56: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:104:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TL/Uniq.lean:104:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:104:56: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:104:68: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TL/Uniq.lean:95:32: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frameTbl, upd, ed]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:98:32: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frameTbl, upd, if_neg hcd, ec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:101:32: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frameTbl, upd, if_neg hbd, if_neg hbc, eb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:104:32: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frameTbl, upd, if_neg had, if_neg hab, if_neg hac, ea]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:176:43: warning: This simp argument is unused:
+  ringAlg_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Mexpr, Alg.prod, Alg.one, ringAlg_term, pow_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/Uniq.lean:192:19: warning: This simp argument is unused:
+  Alg.sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ringAlg_add, ringAlg_mul, ringAlg_neg, Alg.one, Alg.varW, ringAlg_term, hMμ] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TL/UMat.lean:16:0: warning: automatically included section variable(s) unused in theorem `TL.toV_fromV`:
+  [Field K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+TL/UMat.lean:19:0: warning: automatically included section variable(s) unused in theorem `TL.fromV_toV`:
+  [Field K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'TL.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TL.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TL.structure_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TL.prime_field_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	56m3.907s
+user	54m18.140s
+sys	3m11.932s
+exit 0 end 2026-12-18T10:02:50Z

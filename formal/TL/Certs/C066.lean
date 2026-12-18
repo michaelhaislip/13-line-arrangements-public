@@ -1,0 +1,18 @@
+import TL.Cert
+
+namespace TL
+set_option maxRecDepth 100000
+
+def cert66 : Cert where
+  bl := [(0, 1, 7), (0, 2, 11), (0, 5, 12), (0, 6, 9), (0, 8, 10), (1, 2, 8), (1, 4, 11), (1, 6, 12), (1, 9, 10), (2, 3, 9), (2, 6, 10), (2, 7, 12), (3, 4, 12), (3, 5, 6), (3, 7, 10), (3, 8, 11), (4, 5, 10), (4, 6, 8), (4, 7, 9), (5, 7, 8), (5, 9, 11), (6, 7, 11), (8, 9, 12), (10, 11, 12)]
+  plan := ⟨0, 1, 2, 6, [.param 12 1 6 true, .meet 7 0 1 2 12, .meet 11 0 2 6 7, .meet 10 2 6 11 12, .meet 8 0 10 1 2, .meet 9 0 6 1 10, .meet 3 2 9 7 10, .meet 4 1 11 3 12, .meet 5 0 12 3 6]⟩
+  forced := none
+  factors := [⟨(TTree.leaf (1) 0 1 0), (0, 1, 3), (TTree.node (TTree.node (TTree.leaf (-2) 0 1 0) (TTree.leaf (1) 0 2 0)) (TTree.node (TTree.leaf (3) 0 3 0) (TTree.leaf (1) 0 4 0)))⟩]
+  border := [(3, 8, 11), (4, 5, 10), (4, 6, 8), (4, 7, 9), (5, 7, 8), (5, 9, 11), (8, 9, 12)]
+  ident0 := ⟨0, 72, [TTree.nil, TTree.nil, (TTree.node (TTree.leaf (242) 0 0 0) (TTree.leaf (246) 0 1 0)), (TTree.node (TTree.leaf (1246) 0 0 0) (TTree.leaf (697) 0 1 0)), TTree.nil, TTree.nil, (TTree.node (TTree.node (TTree.node (TTree.leaf (726) 0 0 0) (TTree.leaf (496) 0 1 0)) (TTree.node (TTree.leaf (1762) 0 2 0) (TTree.leaf (902) 0 3 0))) (TTree.node (TTree.node (TTree.leaf (-1210) 0 0 1) (TTree.leaf (-1230) 0 1 1)) (TTree.node (TTree.leaf (-72) 0 0 2) (TTree.leaf (1066) 0 1 2))))], (TTree.node (TTree.node (TTree.node (TTree.leaf (72) 0 0 0) (TTree.leaf (726) 0 2 0)) (TTree.node (TTree.leaf (-2964) 0 3 0) (TTree.node (TTree.leaf (-3834) 0 4 0) (TTree.leaf (-1230) 0 5 0)))) (TTree.node (TTree.node (TTree.leaf (72) 0 1 1) (TTree.leaf (-1210) 0 2 1)) (TTree.node (TTree.leaf (1916) 0 3 1) (TTree.node (TTree.leaf (3126) 0 4 1) (TTree.leaf (1066) 0 5 1))))), TTree.nil⟩
+  idents := [⟨2, 1, [TTree.nil, TTree.nil, (TTree.node (TTree.leaf (1) 0 2 0) (TTree.leaf (1) 0 0 1)), TTree.nil, TTree.nil, TTree.nil, (TTree.node (TTree.node (TTree.leaf (1) 0 2 0) (TTree.leaf (1) 0 3 0)) (TTree.node (TTree.leaf (1) 0 1 1) (TTree.node (TTree.leaf (1) 0 2 1) (TTree.leaf (1) 0 0 2))))], (TTree.node (TTree.node (TTree.leaf (1) 0 0 0) (TTree.node (TTree.leaf (1) 0 4 0) (TTree.leaf (1) 0 5 0))) (TTree.node (TTree.node (TTree.leaf (1) 0 6 0) (TTree.leaf (1) 0 1 1)) (TTree.node (TTree.leaf (1) 0 3 1) (TTree.leaf (1) 0 4 1)))), (TTree.node (TTree.node (TTree.node (TTree.leaf (1) 0 6 0) (TTree.node (TTree.leaf (4) 0 7 0) (TTree.leaf (4) 0 8 0))) (TTree.node (TTree.leaf (1) 0 9 0) (TTree.node (TTree.leaf (-1) 0 3 1) (TTree.leaf (-1) 0 4 1)))) (TTree.node (TTree.node (TTree.leaf (4) 0 5 1) (TTree.node (TTree.leaf (5) 0 6 1) (TTree.leaf (1) 0 7 1))) (TTree.node (TTree.leaf (-1) 0 2 2) (TTree.node (TTree.leaf (1) 0 3 2) (TTree.leaf (1) 0 4 2)))))⟩, ⟨3, 1, [TTree.nil, TTree.nil, TTree.nil, (TTree.leaf (2) 0 0 0), TTree.nil, (TTree.leaf (2) 0 0 0), (TTree.node (TTree.node (TTree.leaf (2) 0 0 0) (TTree.node (TTree.leaf (2) 0 1 0) (TTree.leaf (1) 0 2 0))) (TTree.node (TTree.leaf (2) 0 3 0) (TTree.node (TTree.leaf (1) 0 0 1) (TTree.leaf (2) 0 0 2))))], (TTree.node (TTree.node (TTree.leaf (1) 0 0 0) (TTree.node (TTree.leaf (2) 0 2 0) (TTree.leaf (2) 0 3 0))) (TTree.node (TTree.node (TTree.leaf (1) 0 4 0) (TTree.leaf (1) 0 1 1)) (TTree.node (TTree.leaf (1) 0 2 1) (TTree.leaf (2) 0 4 1)))), (TTree.node (TTree.node (TTree.node (TTree.leaf (4) 0 3 0) (TTree.leaf (8) 0 4 0)) (TTree.node (TTree.leaf (4) 0 5 0) (TTree.leaf (-1) 0 6 0))) (TTree.node (TTree.node (TTree.leaf (-1) 0 7 0) (TTree.leaf (1) 0 4 1)) (TTree.node (TTree.leaf (-1) 0 2 2) (TTree.node (TTree.leaf (1) 0 3 2) (TTree.leaf (2) 0 4 2)))))⟩]
+  allowed := []
+
+theorem cert66_ok : checkCert cert66 = true := by decide +kernel
+
+end TL

@@ -1,0 +1,31 @@
+# rc3 full run of src/crosscheck_pts13_24.py (unsliced: all 720 choices of the C6 path, plus all STS(13) completions), 2026-12-17 (UTC).
+# Environment: Python 3.13.18; python-sat 1.9.dev27 (CaDiCaL 1.9.5); igraph 1.0.0; Linux, 4 runs in parallel on 4 cores.
+# NOTE: this program imports canon() and leave_type() from enum_pts_leave.py; it is not independent of that canonicalisation.
+
+## Input: full_classes.txt = the regenerated census (byte-identical to data/layouts13_24.txt); expected exit 0
+# Command: cd src && python3 crosscheck_pts13_24.py /tmp/r3/full_classes.txt
+# Exit code: 0
+# ---- stdout ----
+{"sts13_labelled_row0": 115200, "sts13_classes": 2, "a_classes": 76, "a_by_type": {"2C3": 32, "bowtie": 44}, "a_matches_reference": true, "c6_labelled": 7956480, "c6_classes": 191, "c6_types_seen": ["C6"], "c6_matches_reference": true, "seconds": 1348.4}
+# ---- stderr ---- (empty)
+
+## Input: ref_relabelled.txt = data/layouts13_24.txt with every class relabelled by a permutation of the points (no line identical to the original); expected exit 0 because the reference is canonicalised
+# Command: cd src && python3 crosscheck_pts13_24.py /tmp/r3/ref_relabelled.txt
+# Exit code: 0
+# ---- stdout ----
+{"sts13_labelled_row0": 115200, "sts13_classes": 2, "a_classes": 76, "a_by_type": {"2C3": 32, "bowtie": 44}, "a_matches_reference": true, "c6_labelled": 7956480, "c6_classes": 191, "c6_types_seen": ["C6"], "c6_matches_reference": true, "seconds": 1345.2}
+# ---- stderr ---- (empty)
+
+## Input: ref_missing_2c3.txt = data/layouts13_24.txt with one 2C3 class removed (266 lines); expected a_matches_reference=false and exit 1
+# Command: cd src && python3 crosscheck_pts13_24.py /tmp/r3/ref_missing_2c3.txt
+# Exit code: 1
+# ---- stdout ----
+{"sts13_labelled_row0": 115200, "sts13_classes": 2, "a_classes": 76, "a_by_type": {"2C3": 32, "bowtie": 44}, "a_matches_reference": false, "c6_labelled": 7956480, "c6_classes": 191, "c6_types_seen": ["C6"], "c6_matches_reference": true, "seconds": 1347.7}
+# ---- stderr ---- (empty)
+
+## Input: ref_missing_c6.txt = data/layouts13_24.txt with one C6 class removed (266 lines); expected c6_matches_reference=false and exit 1
+# Command: cd src && python3 crosscheck_pts13_24.py /tmp/r3/ref_missing_c6.txt
+# Exit code: 1
+# ---- stdout ----
+{"sts13_labelled_row0": 115200, "sts13_classes": 2, "a_classes": 76, "a_by_type": {"2C3": 32, "bowtie": 44}, "a_matches_reference": true, "c6_labelled": 7956480, "c6_classes": 191, "c6_types_seen": ["C6"], "c6_matches_reference": false, "seconds": 1348.3}
+# ---- stderr ---- (empty)

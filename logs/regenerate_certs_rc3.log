@@ -1,0 +1,282 @@
+# rc3 regeneration of all 267 certificates from nothing, 2026-12-17 (UTC). One uninterrupted run into an absent file.
+# Environment: Python 3.13.18; Singular 4.3.2; sympy 1.14.0; Linux
+# Command: cd src && ulimit -v 4000000; python3 gen_certs.py ../data/layouts13_24.txt /tmp/r3/regen_certs.jsonl
+# Exit code: 0   Sum of per-record times: 391.8 s
+# Output: 267 records (240 lift, 27 forced_collinear), SHA-256 49aa20b0430d2ceccf0253811dd25a118dc9d318eaa60e3d417a3a008917bee9.
+# The output differs textually from the shipped certificates/elim_certs.jsonl (SHA-256 0134349b...a402); 21 records are identical, all 267 have the same kind. The shipped file was NOT replaced.
+# Check of the regenerated file with the shipped checker:
+#   python3 -I checks/check_certs.py data/layouts13_24.txt /tmp/r3/regen_certs.jsonl
+#   exit code 0; output: {"layouts": 267, "records": 267, "missing": [], "errors": {}, "not_excluded": {"184": [7], "192": [11]}, "ALL_OK": true}
+# Refusal test (R3): running the same command again with the output file present
+#   exit code 1; stderr: refusing to write: /tmp/r3/regen_certs.jsonl exists (set GEN_CERTS_APPEND=1 to append a range deliberately); file SHA-256 unchanged.
+# Columns: layout index, kind, declared uncovered primes, characteristics of the certificates (0 = rational), total length of the rational cofactor strings, seconds
+# ---- stdout ----
+0 lift [] [0, 2, 7] 556 2.5
+1 lift [] [0, 3] 354 1.2
+2 lift [] [0, 2, 3] 1728 1.3
+3 lift [] [0] 410 1.4
+4 forced_collinear None [] 0 0.0
+5 lift [] [0, 2, 3, 31] 387 1.2
+6 lift [] [0] 22322 2.1
+7 lift [] [0] 395 1.8
+8 forced_collinear None [] 0 0.0
+9 forced_collinear None [] 0 0.0
+10 lift [] [0] 38 2.2
+11 lift [] [0] 96 1.1
+12 lift [] [0, 2, 3, 17] 327 1.3
+13 lift [] [0] 108 1.1
+14 lift [] [0, 2, 3] 314 0.8
+15 lift [] [0, 3] 92 1.1
+16 lift [] [0] 34 1.3
+17 forced_collinear None [] 0 0.0
+18 lift [] [0] 250 1.3
+19 lift [] [0] 501 1.2
+20 lift [] [0] 33 0.9
+21 lift [] [0, 2] 223 1.5
+22 lift [] [0] 46 0.9
+23 lift [] [0, 2] 467 1.1
+24 lift [] [0, 2, 5] 697 1.7
+25 lift [] [0, 2, 3] 886 1.3
+26 lift [] [0, 2] 33 1.0
+27 lift [] [0, 2, 3] 106 1.4
+28 forced_collinear None [] 0 0.0
+29 lift [] [0] 113 1.1
+30 forced_collinear None [] 0 0.0
+31 lift [] [0] 140 1.2
+32 lift [] [0, 2] 107 1.6
+33 lift [] [0, 2] 110 1.9
+34 lift [] [0] 140 1.6
+35 lift [] [0] 41 1.5
+36 lift [] [0] 56 1.8
+37 lift [] [0, 5] 629 1.3
+38 lift [] [0, 2] 28 1.6
+39 lift [] [0, 2, 13] 607 1.8
+40 lift [] [0] 392 1.4
+41 lift [] [0, 13] 180 1.5
+42 lift [] [0, 2, 3] 293 1.5
+43 lift [] [0] 28 1.4
+44 lift [] [0, 2] 146 1.3
+45 lift [] [0, 5] 1091 1.8
+46 forced_collinear None [] 0 0.0
+47 lift [] [0, 2] 150 1.6
+48 lift [] [0] 414 1.2
+49 lift [] [0, 3, 13, 23, 53] 830 2.2
+50 lift [] [0] 13479 1.7
+51 lift [] [0, 3] 773 1.1
+52 lift [] [0, 2] 194 1.5
+53 forced_collinear None [] 0 0.0
+54 forced_collinear None [] 0 0.0
+55 lift [] [0, 3, 5] 1242 1.7
+56 lift [] [0, 5, 37] 1407 2.0
+57 lift [] [0, 2, 3] 536 2.3
+58 lift [] [0] 212 1.7
+59 forced_collinear None [] 0 0.0
+60 lift [] [0, 5, 31, 43] 769 1.4
+61 lift [] [0, 3, 5] 521 1.5
+62 lift [] [0, 13] 402 1.3
+63 lift [] [0, 2, 3, 5, 11] 1294 1.7
+64 lift [] [0, 2, 5] 252 1.2
+65 lift [] [0, 2, 7] 43 0.5
+66 lift [] [0, 2, 3] 208 0.6
+67 lift [] [0] 37 1.3
+68 lift [] [0, 3] 150 1.0
+69 lift [] [0, 3] 60606 2.4
+70 lift [] [0, 2, 3] 282 1.1
+71 lift [] [0, 3] 703 1.4
+72 lift [] [0, 2] 239 1.5
+73 lift [] [0, 2] 62 1.2
+74 lift [] [0, 2, 19, 43] 499 1.1
+75 lift [] [0, 2, 3, 5] 504 1.6
+76 lift [] [0, 7] 1051 1.4
+77 lift [] [0, 7] 600 1.4
+78 lift [] [0] 179 1.1
+79 lift [] [0, 2633] 444 1.4
+80 lift [] [0, 2] 121 2.0
+81 lift [] [0, 2] 1520 1.4
+82 lift [] [0, 3] 179 1.5
+83 lift [] [0, 2, 3, 7, 41, 47, 307] 1742 1.6
+84 lift [] [0, 2, 5, 11] 454 1.9
+85 forced_collinear None [] 0 0.0
+86 lift [] [0] 205 1.0
+87 lift [] [0, 3] 125 2.1
+88 lift [] [0, 13] 214 1.4
+89 lift [] [0, 2] 108 2.1
+90 lift [] [0, 3] 71 1.2
+91 forced_collinear None [] 0 0.0
+92 lift [] [0, 2, 3] 347 1.3
+93 lift [] [0, 2, 3] 305 1.8
+94 forced_collinear None [] 0 0.0
+95 lift [] [0, 2, 5] 228 1.6
+96 lift [] [0] 66332 2.1
+97 lift [] [0] 100459 2.5
+98 lift [] [0, 2] 216467 3.2
+99 lift [] [0, 2] 173 1.8
+100 lift [] [0, 2] 233 1.4
+101 lift [] [0, 11, 13] 742 2.0
+102 lift [] [0, 2, 3, 11] 704 3.0
+103 lift [] [0, 2, 5] 920 1.7
+104 lift [] [0, 5] 96 1.7
+105 lift [] [0] 170 2.1
+106 lift [] [0] 266 1.7
+107 lift [] [0, 2, 3, 13, 23, 131] 1912 2.1
+108 lift [] [0, 2] 99 2.5
+109 lift [] [0, 2, 179] 1860 1.2
+110 lift [] [0, 2, 5, 11, 31, 83, 156631, 50473457] 5680 2.1
+111 lift [] [0, 2, 5] 188 1.3
+112 lift [] [0] 76 1.4
+113 forced_collinear None [] 0 0.0
+114 lift [] [0, 2] 174 1.8
+115 lift [] [0] 22 1.1
+116 lift [] [0] 62 1.6
+117 lift [] [0, 2, 3] 128 1.7
+118 lift [] [0, 2, 3] 355 1.6
+119 lift [] [0, 2, 3, 109] 1983 2.1
+120 lift [] [0, 2, 3] 522 2.3
+121 lift [] [0, 2, 3] 560 1.1
+122 lift [] [0, 3] 97 1.0
+123 lift [] [0, 2, 3] 296 2.4
+124 lift [] [0, 2] 159 1.1
+125 lift [] [0, 2] 80 1.0
+126 lift [] [0] 60 0.8
+127 lift [] [0, 2, 3, 5, 17, 1499] 2940 2.8
+128 lift [] [0, 3] 46312 2.5
+129 forced_collinear None [] 0 0.0
+130 lift [] [0, 2] 88 1.1
+131 lift [] [0, 2, 17] 185 1.3
+132 lift [] [0] 72 1.2
+133 forced_collinear None [] 0 0.0
+134 lift [] [0, 2, 3, 5] 342 1.2
+135 lift [] [0, 2] 256 1.4
+136 lift [] [0] 69 1.4
+137 lift [] [0, 2, 3] 112 1.3
+138 lift [] [0, 3, 5] 479 1.6
+139 lift [] [0, 2] 241 1.8
+140 lift [] [0, 5] 89 1.0
+141 lift [] [0] 77 1.3
+142 lift [] [0, 2, 3, 5, 167] 868 1.7
+143 lift [] [0, 2] 317 1.8
+144 forced_collinear None [] 0 0.0
+145 forced_collinear None [] 0 0.0
+146 forced_collinear None [] 0 0.0
+147 forced_collinear None [] 0 0.0
+148 lift [] [0] 101 0.7
+149 lift [] [0, 5] 343 1.6
+150 lift [] [0, 2, 3] 719 1.6
+151 lift [] [0] 325 1.4
+152 lift [] [0] 28 1.6
+153 lift [] [0, 2, 3, 5, 29, 47] 1785 2.4
+154 lift [] [0, 2] 545 2.0
+155 lift [] [0, 2] 37 1.4
+156 lift [] [0, 43] 224 1.5
+157 lift [] [0, 3, 7, 11, 223, 653] 12601 1.7
+158 lift [] [0] 215 1.2
+159 lift [] [0] 150 1.5
+160 lift [] [0, 2] 228 1.6
+161 lift [] [0, 2] 391 1.6
+162 lift [] [0, 2, 11, 13] 1394 1.6
+163 lift [] [0, 2, 3] 209 1.8
+164 lift [] [0] 11 1.2
+165 lift [] [0, 2] 489 1.5
+166 lift [] [0] 146 1.9
+167 lift [] [0, 3, 389] 444 1.6
+168 lift [] [0, 7, 11] 205 1.4
+169 lift [] [0, 2] 535 1.7
+170 lift [] [0, 3, 7] 514 1.7
+171 lift [] [0, 2] 906 1.6
+172 forced_collinear None [] 0 0.0
+173 lift [] [0, 11] 91 0.9
+174 lift [] [0, 2, 3] 1226 1.4
+175 lift [] [0, 7] 219 1.2
+176 lift [] [0] 354 1.4
+177 forced_collinear None [] 0 0.1
+178 lift [] [0] 19 1.4
+179 lift [] [0] 63 1.5
+180 lift [] [0, 2] 343 2.0
+181 lift [] [0, 2, 5] 590 1.3
+182 lift [] [0] 209 1.2
+183 lift [] [0, 2] 150 1.3
+184 lift [7] [0, 3] 205 2.9
+185 forced_collinear None [] 0 0.0
+186 lift [] [0, 3] 49226 2.7
+187 forced_collinear None [] 0 0.0
+188 lift [] [0] 176 1.5
+189 lift [] [0, 2] 100825 2.5
+190 lift [] [0] 70244 2.1
+191 lift [] [0] 29424 1.7
+192 lift [11] [0, 2, 3] 1771 1.6
+193 lift [] [0] 29 1.1
+194 lift [] [0, 2] 18856 1.3
+195 lift [] [0, 2, 5, 11, 23, 167, 6427, 244813, 11346229, 2035756033] 10430 4.3
+196 lift [] [0, 3] 772 1.5
+197 lift [] [0, 3] 177 1.6
+198 lift [] [0, 5] 344 1.7
+199 lift [] [0] 60 1.4
+200 lift [] [0, 3] 559 1.5
+201 lift [] [0, 2, 3, 5, 19, 137] 7848 1.7
+202 lift [] [0, 2, 3] 376 1.2
+203 lift [] [0, 2, 5, 17] 1644 1.3
+204 lift [] [0, 2] 666 1.4
+205 lift [] [0] 104 1.2
+206 lift [] [0, 2] 131 1.5
+207 lift [] [0] 22554 1.5
+208 lift [] [0, 3] 279 1.1
+209 lift [] [0, 2] 46696 1.4
+210 lift [] [0, 5] 169 1.9
+211 lift [] [0, 7] 299 2.0
+212 lift [] [0, 2, 3] 464 1.4
+213 lift [] [0, 5] 212 1.8
+214 lift [] [0, 2] 1168 1.8
+215 forced_collinear None [] 0 0.0
+216 lift [] [0, 2, 7] 379 1.7
+217 lift [] [0, 3] 199 2.5
+218 lift [] [0] 226 1.3
+219 lift [] [0, 2] 133 2.2
+220 lift [] [0] 447 1.5
+221 lift [] [0, 2] 1373 1.4
+222 lift [] [0, 2, 3, 41] 1551 1.3
+223 lift [] [0, 2, 5] 223 1.8
+224 lift [] [0, 2, 67] 629 1.6
+225 lift [] [0] 70 1.7
+226 forced_collinear None [] 0 0.0
+227 lift [] [0, 2] 731 1.5
+228 lift [] [0, 2, 3, 13] 1104 1.8
+229 lift [] [0, 2, 11, 13, 41, 199, 431] 6405 2.1
+230 lift [] [0, 2] 891 1.6
+231 lift [] [0, 2, 3, 5] 2930 1.9
+232 lift [] [0, 2, 3, 5, 19] 2129 1.8
+233 lift [] [0, 2, 5, 7] 650 1.8
+234 lift [] [0, 2] 107 1.5
+235 lift [] [0] 285 2.2
+236 lift [] [0, 2, 3] 148 2.3
+237 lift [] [0, 3] 1097 3.0
+238 lift [] [0, 2, 11] 1791 2.3
+239 lift [] [0] 151 2.0
+240 lift [] [0, 3, 5] 2614 1.7
+241 lift [] [0, 19] 207 2.2
+242 lift [] [0] 63 1.9
+243 lift [] [0] 345 1.3
+244 lift [] [0, 2] 1361 1.9
+245 lift [] [0, 2, 13, 17] 218954 3.2
+246 lift [] [0, 5] 1152 2.1
+247 lift [] [0, 3] 103 1.9
+248 lift [] [0, 2] 420 2.0
+249 lift [] [0] 147 1.9
+250 lift [] [0] 147 1.9
+251 lift [] [0, 2] 151 2.1
+252 lift [] [0, 2] 143 2.0
+253 lift [] [0, 2, 3, 71] 1280 1.6
+254 lift [] [0, 2] 40 1.1
+255 lift [] [0, 3, 5, 7, 13] 335 2.1
+256 lift [] [0, 2] 1538 1.2
+257 lift [] [0] 791 1.6
+258 lift [] [0, 2, 5] 1760 2.0
+259 lift [] [0, 2, 3, 5, 41, 4639] 7501 1.8
+260 lift [] [0, 2, 3, 7, 229] 102756 3.0
+261 lift [] [0, 2, 3] 955 2.2
+262 lift [] [0] 11 1.5
+263 lift [] [0, 2, 7] 483 1.7
+264 forced_collinear None [] 0 0.0
+265 lift [] [0] 75 1.5
+266 lift [] [0, 3, 5, 13, 139] 718 1.7
+exit=0
+# ---- stderr ----

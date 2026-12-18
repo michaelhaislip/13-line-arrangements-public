@@ -1,0 +1,20 @@
+# rc3 regeneration of the census from nothing, 2026-12-17 (UTC).
+# Environment: Python 3.13.18; Linux 6.18.44-fc-v2771; Singular for x86_64-Linux version 4.3.2 (4330, 64 ; sympy 1.14.0; igraph 1.0.0; python-sat 1.9.dev27
+# Command: cd src && python3 enum_pts_leave.py 3600 /tmp/r3/full_classes.txt
+# Exit code: 0
+# Output SHA-256: b108def15b89b0b03b9d0e1385b5889073781350b3d7fc39de4985fe15af611e  (data/layouts13_24.txt: b108def15b89b0b03b9d0e1385b5889073781350b3d7fc39de4985fe15af611e)
+# cmp with data/layouts13_24.txt: byte-identical (same 267 classes in the same order)
+# ---- stdout ----
+{"labelled_over_leave_reps": 26848, "classes": 267, "by_leave_type": {"2C3": 32, "C6": 191, "bowtie": 44}, "seconds": 8.0, "complete": true}
+# ---- stderr ----
+  leave graphs=41120 orbit reps=16 t=2s
+  rep 1/16 labelled=1600 classes=32 t=2s
+
+# Forced-timeout test (R3): an existing complete list is passed as the output path and must survive.
+# Command: cd src && python3 enum_pts_leave.py 1 /tmp/r3/prev_complete.txt   (prev_complete.txt = a copy of the complete list above)
+# Exit code: 1   Output file unchanged: yes (SHA-256 b108def1... before and after)
+# ---- stdout ----
+{"labelled_over_leave_reps": 0, "classes": 0, "by_leave_type": {}, "seconds": 1.6, "complete": false}
+# ---- stderr ----
+  leave graphs=41120 orbit reps=16 t=2s
+INCOMPLETE: time limit reached; nothing written

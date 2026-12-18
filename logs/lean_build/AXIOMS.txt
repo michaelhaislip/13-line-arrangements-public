@@ -1,0 +1,4 @@
+'TL.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TL.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TL.structure_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TL.prime_field_model' depends on axioms: [propext, Classical.choice, Quot.sound]

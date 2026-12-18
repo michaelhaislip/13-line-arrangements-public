@@ -1,0 +1,1006 @@
+{
+ "scenarios": [
+  {
+   "scenario": "checks/check_layouts.py prints valid success text, then exits 1",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "2-layouts"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "==> logs/verify_all/run-20261218T001827Z-1011/2-layouts.out <==",
+    "{\"checker\": \"layouts\", \"layouts\": 267, \"per_layout\": [{\"idx\": 0, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 1, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 2, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 3, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 4, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 5, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 6, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 7, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 8, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 9, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 10, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 11, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 12, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 13, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 14, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 15, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 16, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 17, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 18, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 19, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 20, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 21, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 22, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 23, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 24, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 25, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 26, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 27, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 28, \"type\": \"2C3\", \"aut\": 2}, {\"idx\": 29, \"type\": \"2C3\", \"aut\": 6}, {\"idx\": 30, \"type\": \"2C3\", \"aut\": 3}, {\"idx\": 31, \"type\": \"2C3\", \"aut\": 1}, {\"idx\": 32, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 33, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 34, \"type\": \"C6\", \"aut\": 3}, {\"idx\": 35, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 36, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 37, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 38, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 39, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 40, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 41, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 42, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 43, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 44, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 45, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 46, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 47, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 48, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 49, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 50, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 51, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 52, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 53, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 54, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 55, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 56, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 57, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 58, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 59, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 60, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 61, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 62, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 63, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 64, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 65, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 66, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 67, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 68, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 69, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 70, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 71, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 72, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 73, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 74, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 75, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 76, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 77, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 78, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 79, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 80, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 81, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 82, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 83, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 84, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 85, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 86, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 87, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 88, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 89, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 90, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 91, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 92, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 93, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 94, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 95, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 96, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 97, \"type\": \"C6\", \"aut\": 3}, {\"idx\": 98, \"type\": \"C6\", \"aut\": 3}, {\"idx\": 99, \"type\": \"C6\", \"aut\": 3}, {\"idx\": 100, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 101, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 102, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 103, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 104, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 105, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 106, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 107, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 108, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 109, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 110, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 111, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 112, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 113, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 114, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 115, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 116, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 117, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 118, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 119, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 120, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 121, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 122, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 123, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 124, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 125, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 126, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 127, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 128, \"type\": \"C6\", \"aut\": 3}, {\"idx\": 129, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 130, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 131, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 132, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 133, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 134, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 135, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 136, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 137, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 138, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 139, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 140, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 141, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 142, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 143, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 144, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 145, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 146, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 147, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 148, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 149, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 150, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 151, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 152, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 153, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 154, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 155, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 156, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 157, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 158, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 159, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 160, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 161, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 162, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 163, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 164, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 165, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 166, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 167, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 168, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 169, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 170, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 171, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 172, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 173, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 174, \"type\": \"C6\", \"aut\": 3}, {\"idx\": 175, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 176, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 177, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 178, \"type\": \"C6\", \"aut\": 3}, {\"idx\": 179, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 180, \"type\": \"C6\", \"aut\": 3}, {\"idx\": 181, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 182, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 183, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 184, \"type\": \"C6\", \"aut\": 3}, {\"idx\": 185, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 186, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 187, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 188, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 189, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 190, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 191, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 192, \"type\": \"C6\", \"aut\": 6}, {\"idx\": 193, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 194, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 195, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 196, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 197, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 198, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 199, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 200, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 201, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 202, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 203, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 204, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 205, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 206, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 207, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 208, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 209, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 210, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 211, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 212, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 213, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 214, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 215, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 216, \"type\": \"C6\", \"aut\": 2}, {\"idx\": 217, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 218, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 219, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 220, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 221, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 222, \"type\": \"C6\", \"aut\": 1}, {\"idx\": 223, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 224, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 225, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 226, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 227, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 228, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 229, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 230, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 231, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 232, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 233, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 234, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 235, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 236, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 237, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 238, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 239, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 240, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 241, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 242, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 243, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 244, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 245, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 246, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 247, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 248, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 249, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 250, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 251, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 252, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 253, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 254, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 255, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 256, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 257, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 258, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 259, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 260, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 261, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 262, \"type\": \"bowtie\", \"aut\": 2}, {\"idx\": 263, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 264, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 265, \"type\": \"bowtie\", \"aut\": 1}, {\"idx\": 266, \"type\": \"bowtie\", \"aut\": 1}], \"per_type\": {\"C6\": {\"layouts\": 191, \"copies\": 102960, \"N\": 10442880, \"mass_from_list\": 1075198924800, \"labelled_count\": 1075198924800}, \"2C3\": {\"layouts\": 32, \"copies\": 17160, \"N\": 9072000, \"mass_from_list\": 155675520000, \"labelled_count\": 155675520000}, \"bowtie\": {\"layouts\": 44, \"copies\": 19305, \"N\": 12096000, \"mass_from_list\": 233513280000, \"labelled_count\": 233513280000}}, \"aut_histogram\": {\"1\": 208, \"2\": 47, \"3\": 10, \"6\": 2}, \"isomorphic_duplicates\": [], \"ALL_OK\": true}",
+    "",
+    "==> logs/verify_all/run-20261218T001827Z-1011/2-layouts.err <==",
+    "   -> 2-layouts: FAILED (exit status 1)",
+    "",
+    "VERIFICATION FAILED at stage '2-layouts': exit status 1",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "checks/check_certs.py prints valid success text, then exits 1",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "3-certificates"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "==> logs/verify_all/run-20261218T001827Z-1029/3-certificates.out <==",
+    "{\"checker\": \"certificates\", \"layouts\": 267, \"records\": 267, \"per_record\": [{\"idx\": 0, \"kind\": \"lift\", \"D\": 14, \"D_primes\": [2, 7], \"modular_primes\": [2, 7], \"residual\": []}, {\"idx\": 1, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 2, \"kind\": \"lift\", \"D\": 6, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 3, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 4, \"kind\": \"forced_collinear\", \"witness\": [1, 4, 8]}, {\"idx\": 5, \"kind\": \"lift\", \"D\": 1488, \"D_primes\": [2, 3, 31], \"modular_primes\": [2, 3, 31], \"residual\": []}, {\"idx\": 6, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 7, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 8, \"kind\": \"forced_collinear\", \"witness\": [1, 5, 7]}, {\"idx\": 9, \"kind\": \"forced_collinear\", \"witness\": [1, 5, 7]}, {\"idx\": 10, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 11, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 12, \"kind\": \"lift\", \"D\": 204, \"D_primes\": [2, 3, 17], \"modular_primes\": [2, 3, 17], \"residual\": []}, {\"idx\": 13, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 14, \"kind\": \"lift\", \"D\": 48, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 15, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 16, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 17, \"kind\": \"forced_collinear\", \"witness\": [1, 2, 3]}, {\"idx\": 18, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 19, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 20, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 21, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 22, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 23, \"kind\": \"lift\", \"D\": 8, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 24, \"kind\": \"lift\", \"D\": 40, \"D_primes\": [2, 5], \"modular_primes\": [2, 5], \"residual\": []}, {\"idx\": 25, \"kind\": \"lift\", \"D\": 6, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 26, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 27, \"kind\": \"lift\", \"D\": 36, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 28, \"kind\": \"forced_collinear\", \"witness\": [0, 4, 5]}, {\"idx\": 29, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 30, \"kind\": \"forced_collinear\", \"witness\": [2, 3, 9]}, {\"idx\": 31, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 32, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 33, \"kind\": \"lift\", \"D\": 32, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 34, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 35, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 36, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 37, \"kind\": \"lift\", \"D\": 5, \"D_primes\": [5], \"modular_primes\": [5], \"residual\": []}, {\"idx\": 38, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 39, \"kind\": \"lift\", \"D\": 208, \"D_primes\": [2, 13], \"modular_primes\": [2, 13], \"residual\": []}, {\"idx\": 40, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 41, \"kind\": \"lift\", \"D\": 13, \"D_primes\": [13], \"modular_primes\": [13], \"residual\": []}, {\"idx\": 42, \"kind\": \"lift\", \"D\": 36, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 43, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 44, \"kind\": \"lift\", \"D\": 32, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 45, \"kind\": \"lift\", \"D\": 5, \"D_primes\": [5], \"modular_primes\": [5], \"residual\": []}, {\"idx\": 46, \"kind\": \"forced_collinear\", \"witness\": [3, 5, 6]}, {\"idx\": 47, \"kind\": \"lift\", \"D\": 32, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 48, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 49, \"kind\": \"lift\", \"D\": 427869, \"D_primes\": [3, 13, 23, 53], \"modular_primes\": [3, 13, 23, 53], \"residual\": []}, {\"idx\": 50, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 51, \"kind\": \"lift\", \"D\": 27, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 52, \"kind\": \"lift\", \"D\": 16, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 53, \"kind\": \"forced_collinear\", \"witness\": [0, 4, 5]}, {\"idx\": 54, \"kind\": \"forced_collinear\", \"witness\": [0, 4, 5]}, {\"idx\": 55, \"kind\": \"lift\", \"D\": 15, \"D_primes\": [3, 5], \"modular_primes\": [3, 5], \"residual\": []}, {\"idx\": 56, \"kind\": \"lift\", \"D\": 185, \"D_primes\": [5, 37], \"modular_primes\": [5, 37], \"residual\": []}, {\"idx\": 57, \"kind\": \"lift\", \"D\": 18, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 58, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 59, \"kind\": \"forced_collinear\", \"witness\": [4, 5, 7]}, {\"idx\": 60, \"kind\": \"lift\", \"D\": 33325, \"D_primes\": [5, 31, 43], \"modular_primes\": [5, 31, 43], \"residual\": []}, {\"idx\": 61, \"kind\": \"lift\", \"D\": 15, \"D_primes\": [3, 5], \"modular_primes\": [3, 5], \"residual\": []}, {\"idx\": 62, \"kind\": \"lift\", \"D\": 13, \"D_primes\": [13], \"modular_primes\": [13], \"residual\": []}, {\"idx\": 63, \"kind\": \"lift\", \"D\": 2640, \"D_primes\": [2, 3, 5, 11], \"modular_primes\": [2, 3, 5, 11], \"residual\": []}, {\"idx\": 64, \"kind\": \"lift\", \"D\": 10, \"D_primes\": [2, 5], \"modular_primes\": [2, 5], \"residual\": []}, {\"idx\": 65, \"kind\": \"lift\", \"D\": 14, \"D_primes\": [2, 7], \"modular_primes\": [2, 7], \"residual\": []}, {\"idx\": 66, \"kind\": \"lift\", \"D\": 72, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 67, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 68, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 69, \"kind\": \"lift\", \"D\": 150094635296999121, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 70, \"kind\": \"lift\", \"D\": 6, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 71, \"kind\": \"lift\", \"D\": 9, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 72, \"kind\": \"lift\", \"D\": 8, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 73, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 74, \"kind\": \"lift\", \"D\": 1634, \"D_primes\": [2, 19, 43], \"modular_primes\": [2, 19, 43], \"residual\": []}, {\"idx\": 75, \"kind\": \"lift\", \"D\": 30, \"D_primes\": [2, 3, 5], \"modular_primes\": [2, 3, 5], \"residual\": []}, {\"idx\": 76, \"kind\": \"lift\", \"D\": 7, \"D_primes\": [7], \"modular_primes\": [7], \"residual\": []}, {\"idx\": 77, \"kind\": \"lift\", \"D\": 7, \"D_primes\": [7], \"modular_primes\": [7], \"residual\": []}, {\"idx\": 78, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 79, \"kind\": \"lift\", \"D\": 2633, \"D_primes\": [2633], \"modular_primes\": [2633], \"residual\": []}, {\"idx\": 80, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 81, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 82, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 83, \"kind\": \"lift\", \"D\": 149080428, \"D_primes\": [2, 3, 7, 41, 47, 307], \"modular_primes\": [2, 3, 7, 41, 47, 307], \"residual\": []}, {\"idx\": 84, \"kind\": \"lift\", \"D\": 1100, \"D_primes\": [2, 5, 11], \"modular_primes\": [2, 5, 11], \"residual\": []}, {\"idx\": 85, \"kind\": \"forced_collinear\", \"witness\": [4, 5, 8]}, {\"idx\": 86, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 87, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 88, \"kind\": \"lift\", \"D\": 13, \"D_primes\": [13], \"modular_primes\": [13], \"residual\": []}, {\"idx\": 89, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 90, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 91, \"kind\": \"forced_collinear\", \"witness\": [4, 7, 10]}, {\"idx\": 92, \"kind\": \"lift\", \"D\": 192, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 93, \"kind\": \"lift\", \"D\": 24, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 94, \"kind\": \"forced_collinear\", \"witness\": [3, 4, 5]}, {\"idx\": 95, \"kind\": \"lift\", \"D\": 20, \"D_primes\": [2, 5], \"modular_primes\": [2, 5], \"residual\": []}, {\"idx\": 96, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 97, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 98, \"kind\": \"lift\", \"D\": 1298074214633706907132624082305024, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 99, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 100, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 101, \"kind\": \"lift\", \"D\": 143, \"D_primes\": [11, 13], \"modular_primes\": [11, 13], \"residual\": []}, {\"idx\": 102, \"kind\": \"lift\", \"D\": 66, \"D_primes\": [2, 3, 11], \"modular_primes\": [2, 3, 11], \"residual\": []}, {\"idx\": 103, \"kind\": \"lift\", \"D\": 80, \"D_primes\": [2, 5], \"modular_primes\": [2, 5], \"residual\": []}, {\"idx\": 104, \"kind\": \"lift\", \"D\": 5, \"D_primes\": [5], \"modular_primes\": [5], \"residual\": []}, {\"idx\": 105, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 106, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 107, \"kind\": \"lift\", \"D\": 2820168, \"D_primes\": [2, 3, 13, 23, 131], \"modular_primes\": [2, 3, 13, 23, 131], \"residual\": []}, {\"idx\": 108, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 109, \"kind\": \"lift\", \"D\": 716, \"D_primes\": [2, 179], \"modular_primes\": [2, 179], \"residual\": []}, {\"idx\": 110, \"kind\": \"lift\", \"D\": 17900420380113296080, \"D_primes\": [2, 5, 11, 31, 83, 156631, 50473457], \"modular_primes\": [2, 5, 11, 31, 83, 156631, 50473457], \"residual\": []}, {\"idx\": 111, \"kind\": \"lift\", \"D\": 20, \"D_primes\": [2, 5], \"modular_primes\": [2, 5], \"residual\": []}, {\"idx\": 112, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 113, \"kind\": \"forced_collinear\", \"witness\": [7, 8, 12]}, {\"idx\": 114, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 115, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 116, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 117, \"kind\": \"lift\", \"D\": 18, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 118, \"kind\": \"lift\", \"D\": 36, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 119, \"kind\": \"lift\", \"D\": 654, \"D_primes\": [2, 3, 109], \"modular_primes\": [2, 3, 109], \"residual\": []}, {\"idx\": 120, \"kind\": \"lift\", \"D\": 12, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 121, \"kind\": \"lift\", \"D\": 12, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 122, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 123, \"kind\": \"lift\", \"D\": 24, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 124, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 125, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 126, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 127, \"kind\": \"lift\", \"D\": 38224500, \"D_primes\": [2, 3, 5, 17, 1499], \"modular_primes\": [2, 3, 5, 17, 1499], \"residual\": []}, {\"idx\": 128, \"kind\": \"lift\", \"D\": 43046721, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 129, \"kind\": \"forced_collinear\", \"witness\": [0, 3, 6]}, {\"idx\": 130, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 131, \"kind\": \"lift\", \"D\": 34, \"D_primes\": [2, 17], \"modular_primes\": [2, 17], \"residual\": []}, {\"idx\": 132, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 133, \"kind\": \"forced_collinear\", \"witness\": [0, 3, 6]}, {\"idx\": 134, \"kind\": \"lift\", \"D\": 2400, \"D_primes\": [2, 3, 5], \"modular_primes\": [2, 3, 5], \"residual\": []}, {\"idx\": 135, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 136, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 137, \"kind\": \"lift\", \"D\": 6, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 138, \"kind\": \"lift\", \"D\": 15, \"D_primes\": [3, 5], \"modular_primes\": [3, 5], \"residual\": []}, {\"idx\": 139, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 140, \"kind\": \"lift\", \"D\": 5, \"D_primes\": [5], \"modular_primes\": [5], \"residual\": []}, {\"idx\": 141, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 142, \"kind\": \"lift\", \"D\": 320640, \"D_primes\": [2, 3, 5, 167], \"modular_primes\": [2, 3, 5, 167], \"residual\": []}, {\"idx\": 143, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 144, \"kind\": \"forced_collinear\", \"witness\": [5, 10, 12]}, {\"idx\": 145, \"kind\": \"forced_collinear\", \"witness\": [1, 3, 7]}, {\"idx\": 146, \"kind\": \"forced_collinear\", \"witness\": [0, 1, 3]}, {\"idx\": 147, \"kind\": \"forced_collinear\", \"witness\": [0, 1, 3]}, {\"idx\": 148, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 149, \"kind\": \"lift\", \"D\": 5, \"D_primes\": [5], \"modular_primes\": [5], \"residual\": []}, {\"idx\": 150, \"kind\": \"lift\", \"D\": 12, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 151, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 152, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 153, \"kind\": \"lift\", \"D\": 163560, \"D_primes\": [2, 3, 5, 29, 47], \"modular_primes\": [2, 3, 5, 29, 47], \"residual\": []}, {\"idx\": 154, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 155, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 156, \"kind\": \"lift\", \"D\": 43, \"D_primes\": [43], \"modular_primes\": [43], \"residual\": []}, {\"idx\": 157, \"kind\": \"lift\", \"D\": 134316490077, \"D_primes\": [3, 7, 11, 223, 653], \"modular_primes\": [3, 7, 11, 223, 653], \"residual\": []}, {\"idx\": 158, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 159, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 160, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 161, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 162, \"kind\": \"lift\", \"D\": 572, \"D_primes\": [2, 11, 13], \"modular_primes\": [2, 11, 13], \"residual\": []}, {\"idx\": 163, \"kind\": \"lift\", \"D\": 18, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 164, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 165, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 166, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 167, \"kind\": \"lift\", \"D\": 10503, \"D_primes\": [3, 389], \"modular_primes\": [3, 389], \"residual\": []}, {\"idx\": 168, \"kind\": \"lift\", \"D\": 77, \"D_primes\": [7, 11], \"modular_primes\": [7, 11], \"residual\": []}, {\"idx\": 169, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 170, \"kind\": \"lift\", \"D\": 63, \"D_primes\": [3, 7], \"modular_primes\": [3, 7], \"residual\": []}, {\"idx\": 171, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 172, \"kind\": \"forced_collinear\", \"witness\": [0, 2, 5]}, {\"idx\": 173, \"kind\": \"lift\", \"D\": 11, \"D_primes\": [11], \"modular_primes\": [11], \"residual\": []}, {\"idx\": 174, \"kind\": \"lift\", \"D\": 1152, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 175, \"kind\": \"lift\", \"D\": 7, \"D_primes\": [7], \"modular_primes\": [7], \"residual\": []}, {\"idx\": 176, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 177, \"kind\": \"forced_collinear\", \"witness\": [0, 1, 5]}, {\"idx\": 178, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 179, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 180, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 181, \"kind\": \"lift\", \"D\": 80, \"D_primes\": [2, 5], \"modular_primes\": [2, 5], \"residual\": []}, {\"idx\": 182, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 183, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 184, \"kind\": \"lift\", \"D\": 21, \"D_primes\": [3, 7], \"modular_primes\": [3], \"residual\": [7]}, {\"idx\": 185, \"kind\": \"forced_collinear\", \"witness\": [9, 10, 11]}, {\"idx\": 186, \"kind\": \"lift\", \"D\": 42391158275216203514294433201, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 187, \"kind\": \"forced_collinear\", \"witness\": [1, 2, 5]}, {\"idx\": 188, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 189, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 190, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 191, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 192, \"kind\": \"lift\", \"D\": 594, \"D_primes\": [2, 3, 11], \"modular_primes\": [2, 3], \"residual\": [11]}, {\"idx\": 193, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 194, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 195, \"kind\": \"lift\", \"D\": 491368171583499525206501614354240, \"D_primes\": [2, 5, 11, 23, 167, 6427, 244813, 11346229, 2035756033], \"modular_primes\": [2, 5, 11, 23, 167, 6427, 244813, 11346229, 2035756033], \"residual\": []}, {\"idx\": 196, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 197, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 198, \"kind\": \"lift\", \"D\": 5, \"D_primes\": [5], \"modular_primes\": [5], \"residual\": []}, {\"idx\": 199, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 200, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 201, \"kind\": \"lift\", \"D\": 156180, \"D_primes\": [2, 3, 5, 19, 137], \"modular_primes\": [2, 3, 5, 19, 137], \"residual\": []}, {\"idx\": 202, \"kind\": \"lift\", \"D\": 36, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 203, \"kind\": \"lift\", \"D\": 340, \"D_primes\": [2, 5, 17], \"modular_primes\": [2, 5, 17], \"residual\": []}, {\"idx\": 204, \"kind\": \"lift\", \"D\": 8, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 205, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 206, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 207, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 208, \"kind\": \"lift\", \"D\": 9, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 209, \"kind\": \"lift\", \"D\": 68719476736, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 210, \"kind\": \"lift\", \"D\": 5, \"D_primes\": [5], \"modular_primes\": [5], \"residual\": []}, {\"idx\": 211, \"kind\": \"lift\", \"D\": 7, \"D_primes\": [7], \"modular_primes\": [7], \"residual\": []}, {\"idx\": 212, \"kind\": \"lift\", \"D\": 12, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 213, \"kind\": \"lift\", \"D\": 5, \"D_primes\": [5], \"modular_primes\": [5], \"residual\": []}, {\"idx\": 214, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 215, \"kind\": \"forced_collinear\", \"witness\": [0, 3, 9]}, {\"idx\": 216, \"kind\": \"lift\", \"D\": 28, \"D_primes\": [2, 7], \"modular_primes\": [2, 7], \"residual\": []}, {\"idx\": 217, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 218, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 219, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 220, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 221, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 222, \"kind\": \"lift\", \"D\": 738, \"D_primes\": [2, 3, 41], \"modular_primes\": [2, 3, 41], \"residual\": []}, {\"idx\": 223, \"kind\": \"lift\", \"D\": 10, \"D_primes\": [2, 5], \"modular_primes\": [2, 5], \"residual\": []}, {\"idx\": 224, \"kind\": \"lift\", \"D\": 134, \"D_primes\": [2, 67], \"modular_primes\": [2, 67], \"residual\": []}, {\"idx\": 225, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 226, \"kind\": \"forced_collinear\", \"witness\": [2, 3, 8]}, {\"idx\": 227, \"kind\": \"lift\", \"D\": 4, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 228, \"kind\": \"lift\", \"D\": 1014, \"D_primes\": [2, 3, 13], \"modular_primes\": [2, 3, 13], \"residual\": []}, {\"idx\": 229, \"kind\": \"lift\", \"D\": 2011454588, \"D_primes\": [2, 11, 13, 41, 199, 431], \"modular_primes\": [2, 11, 13, 41, 199, 431], \"residual\": []}, {\"idx\": 230, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 231, \"kind\": \"lift\", \"D\": 129600, \"D_primes\": [2, 3, 5], \"modular_primes\": [2, 3, 5], \"residual\": []}, {\"idx\": 232, \"kind\": \"lift\", \"D\": 18240, \"D_primes\": [2, 3, 5, 19], \"modular_primes\": [2, 3, 5, 19], \"residual\": []}, {\"idx\": 233, \"kind\": \"lift\", \"D\": 140, \"D_primes\": [2, 5, 7], \"modular_primes\": [2, 5, 7], \"residual\": []}, {\"idx\": 234, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 235, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 236, \"kind\": \"lift\", \"D\": 6, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 237, \"kind\": \"lift\", \"D\": 9, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 238, \"kind\": \"lift\", \"D\": 22, \"D_primes\": [2, 11], \"modular_primes\": [2, 11], \"residual\": []}, {\"idx\": 239, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 240, \"kind\": \"lift\", \"D\": 15, \"D_primes\": [3, 5], \"modular_primes\": [3, 5], \"residual\": []}, {\"idx\": 241, \"kind\": \"lift\", \"D\": 19, \"D_primes\": [19], \"modular_primes\": [19], \"residual\": []}, {\"idx\": 242, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 243, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 244, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 245, \"kind\": \"lift\", \"D\": 435562466022437110925191463450053309791457748504197133984414636178541841361045546919701967497767025169674639029870914922853957632, \"D_primes\": [2, 13, 17], \"modular_primes\": [2, 13, 17], \"residual\": []}, {\"idx\": 246, \"kind\": \"lift\", \"D\": 5, \"D_primes\": [5], \"modular_primes\": [5], \"residual\": []}, {\"idx\": 247, \"kind\": \"lift\", \"D\": 3, \"D_primes\": [3], \"modular_primes\": [3], \"residual\": []}, {\"idx\": 248, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 249, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 250, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 251, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 252, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 253, \"kind\": \"lift\", \"D\": 218112, \"D_primes\": [2, 3, 71], \"modular_primes\": [2, 3, 71], \"residual\": []}, {\"idx\": 254, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 255, \"kind\": \"lift\", \"D\": 1365, \"D_primes\": [3, 5, 7, 13], \"modular_primes\": [3, 5, 7, 13], \"residual\": []}, {\"idx\": 256, \"kind\": \"lift\", \"D\": 2, \"D_primes\": [2], \"modular_primes\": [2], \"residual\": []}, {\"idx\": 257, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 258, \"kind\": \"lift\", \"D\": 10, \"D_primes\": [2, 5], \"modular_primes\": [2, 5], \"residual\": []}, {\"idx\": 259, \"kind\": \"lift\", \"D\": 11411940, \"D_primes\": [2, 3, 5, 41, 4639], \"modular_primes\": [2, 3, 5, 41, 4639], \"residual\": []}, {\"idx\": 260, \"kind\": \"lift\", \"D\": 30191247575278630822714286269482759836757466351973841024950456017974460416, \"D_primes\": [2, 3, 7, 229], \"modular_primes\": [2, 3, 7, 229], \"residual\": []}, {\"idx\": 261, \"kind\": \"lift\", \"D\": 12, \"D_primes\": [2, 3], \"modular_primes\": [2, 3], \"residual\": []}, {\"idx\": 262, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 263, \"kind\": \"lift\", \"D\": 14, \"D_primes\": [2, 7], \"modular_primes\": [2, 7], \"residual\": []}, {\"idx\": 264, \"kind\": \"forced_collinear\", \"witness\": [0, 4, 6]}, {\"idx\": 265, \"kind\": \"lift\", \"D\": 1, \"D_primes\": [], \"modular_primes\": [], \"residual\": []}, {\"idx\": 266, \"kind\": \"lift\", \"D\": 27105, \"D_primes\": [3, 5, 13, 139], \"modular_primes\": [3, 5, 13, 139], \"residual\": []}], \"missing\": [], \"errors\": {}, \"not_excluded\": {\"184\": [7], \"192\": [11]}, \"ALL_OK\": true}",
+    "",
+    "==> logs/verify_all/run-20261218T001827Z-1029/3-certificates.err <==",
+    "   -> 3-certificates: FAILED (exit status 1)",
+    "",
+    "VERIFICATION FAILED at stage '3-certificates': exit status 1",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "checks/check_constructions.py prints valid success text, then exits 1",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "4-constructions"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "==> logs/verify_all/run-20261218T001837Z-1050/4-constructions.out <==",
+    "{\"checker\": \"constructions\", \"constructions\": {\"char7\": {\"p\": 7, \"layout_idx\": 184, \"n_points\": 13, \"pairs_distinct\": 78, \"triples_checked\": 286, \"zero_determinants\": 24, \"t_k\": {\"2\": 6, \"3\": 24}, \"OK\": true}, \"char7_normal\": {\"p\": 7, \"layout_idx\": 184, \"n_points\": 13, \"pairs_distinct\": 78, \"triples_checked\": 286, \"zero_determinants\": 24, \"t_k\": {\"2\": 6, \"3\": 24}, \"OK\": true}, \"char11\": {\"p\": 11, \"layout_idx\": 192, \"n_points\": 13, \"pairs_distinct\": 78, \"triples_checked\": 286, \"zero_determinants\": 24, \"t_k\": {\"2\": 6, \"3\": 24}, \"OK\": true}, \"char11_normal\": {\"p\": 11, \"layout_idx\": 192, \"n_points\": 13, \"pairs_distinct\": 78, \"triples_checked\": 286, \"zero_determinants\": 24, \"t_k\": {\"2\": 6, \"3\": 24}, \"OK\": true}}, \"ALL_OK\": true}",
+    "",
+    "==> logs/verify_all/run-20261218T001837Z-1050/4-constructions.err <==",
+    "   -> 4-constructions: FAILED (exit status 1)",
+    "",
+    "VERIFICATION FAILED at stage '4-constructions': exit status 1",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "checks/check_hand_proofs.py prints valid success text, then exits 1",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5-hand-proofs"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "==> logs/verify_all/run-20261218T001857Z-1074/5-hand-proofs.out <==",
+    "{\"checker\": \"hand_proofs\", \"checks\": [{\"id\": 1, \"name\": \"Layout A: every block used in the proof is a block of layout 184\", \"result\": \"PASS\"}, {\"id\": 2, \"name\": \"Layout A: (10,11,12), (0,1,7), (0,3,7) are non-blocks\", \"result\": \"PASS\"}, {\"id\": 3, \"name\": \"A: P10, P11, P12 as stated (projective equality)\", \"result\": \"PASS\"}, {\"id\": 4, \"name\": \"A: det(P10,P11,P12) = +-2\", \"result\": \"PASS\"}, {\"id\": 5, \"name\": \"A: P7 = (t+1:1:t) lies on P11P12\", \"result\": \"PASS\"}, {\"id\": 6, \"name\": \"A: det(P0,P1,P7) = +-t\", \"result\": \"PASS\"}, {\"id\": 7, \"name\": \"A: raw meet P1P7 x P10P11 equals exactly (t+1, -1, t) (coefficient equality)\", \"result\": \"PASS\"}, {\"id\": 8, \"name\": \"A: P9 ~ (t+1 : 1 : -t)\", \"result\": \"PASS\"}, {\"id\": 9, \"name\": \"A: P3 ~ (t+1 : 1-2t^2 : -t)\", \"result\": \"PASS\"}, {\"id\": 10, \"name\": \"A: raw P0P7 x P3P10 equals exactly -(t-1)*(t+1 : 2t+1 : t(2t+1)) (as printed in Prop. 6.1)\", \"result\": \"PASS\"}, {\"id\": 11, \"name\": \"A: det(P0,P3,P7) = +-2t(t-1)(t+1)\", \"result\": \"PASS\"}, {\"id\": 12, \"name\": \"A: det(P4,P9,P11) = +-2t(3t+2)\", \"result\": \"PASS\"}, {\"id\": 13, \"name\": \"A: det(P3,P8,P12) = +-2t(t^2+t+1)\", \"result\": \"PASS\"}, {\"id\": 14, \"name\": \"A: 9(t^2+t+1) = (3t)^2+3(3t)+9, which is 7 when 3t = -2 (integers only)\", \"result\": \"PASS\"}, {\"id\": 15, \"name\": \"Layout B: every block used in the proof is a block of layout 192\", \"result\": \"PASS\"}, {\"id\": 16, \"name\": \"Layout B: (3,6,7) is a non-block\", \"result\": \"PASS\"}, {\"id\": 17, \"name\": \"B: P10 ~ (1:1:0) (projective equality)\", \"result\": \"PASS\"}, {\"id\": 18, \"name\": \"B: P7 = (t+1:1:1) lies on P0P6\", \"result\": \"PASS\"}, {\"id\": 19, \"name\": \"B: det(P3,P6,P7) = +-t\", \"result\": \"PASS\"}, {\"id\": 20, \"name\": \"B: P8 ~ (t+1 : 1 : t+1)\", \"result\": \"PASS\"}, {\"id\": 21, \"name\": \"B: P9 ~ (t+1 : 0 : 1)\", \"result\": \"PASS\"}, {\"id\": 22, \"name\": \"B: P11 ~ (0 : 1 : t+1)\", \"result\": \"PASS\"}, {\"id\": 23, \"name\": \"B: P12 ~ ((t+1)(t^2+t+1) : (t+1)^2 : 2t^2+2t+1)\", \"result\": \"PASS\"}, {\"id\": 24, \"name\": \"B: P1 ~ ((2t+1)(t^2+t+1) : (t+1)^2 : 2t^2+2t+1)\", \"result\": \"PASS\"}, {\"id\": 25, \"name\": \"B: det(P8,P10,P12) = +-t(t^3-t-1)\", \"result\": \"PASS\"}, {\"id\": 26, \"name\": \"B: det(P1,P9,P11) = +-(t^2+t+1)(t^2+3t+1)\", \"result\": \"PASS\"}, {\"id\": 27, \"name\": \"B: t^3 - 8t - 3 = (t-3)(t^2+3t+1)\", \"result\": \"PASS\"}, {\"id\": 28, \"name\": \"B: t^3 - 1 = (t-1)(t^2+t+1)\", \"result\": \"PASS\"}, {\"id\": 29, \"name\": \"B: 49(t^2+3t+1) = (7t)^2+21(7t)+49, which is 11 when 7t = -2 (integers only)\", \"result\": \"PASS\"}, {\"id\": 30, \"name\": \"A: normalised P8 has no common zero of its coordinates in any field\", \"result\": \"PASS\"}, {\"id\": 31, \"name\": \"A: normalised P9 has no common zero of its coordinates in any field\", \"result\": \"PASS\"}, {\"id\": 32, \"name\": \"A: normalised P3 has no common zero of its coordinates in any field\", \"result\": \"PASS\"}, {\"id\": 33, \"name\": \"A: normalised P4 has no common zero of its coordinates in any field\", \"result\": \"PASS\"}, {\"id\": 34, \"name\": \"B: normalised P8 has no common zero of its coordinates in any field\", \"result\": \"PASS\"}, {\"id\": 35, \"name\": \"B: normalised P9 has no common zero of its coordinates in any field\", \"result\": \"PASS\"}, {\"id\": 36, \"name\": \"B: normalised P11 has no common zero of its coordinates in any field\", \"result\": \"PASS\"}, {\"id\": 37, \"name\": \"B: normalised P12 has no common zero of its coordinates in any field\", \"result\": \"PASS\"}, {\"id\": 38, \"name\": \"B: normalised P1 has no common zero of its coordinates in any field\", \"result\": \"PASS\"}, {\"id\": 39, \"name\": \"A: frame + P7 determine all 13 points by successive intersections\", \"result\": \"PASS\"}, {\"id\": 40, \"name\": \"B: frame + P7 determine all 13 points by successive intersections\", \"result\": \"PASS\"}], \"n_checks\": 40, \"ALL_OK\": true}",
+    "",
+    "==> logs/verify_all/run-20261218T001857Z-1074/5-hand-proofs.err <==",
+    "   -> 5-hand-proofs: FAILED (exit status 1)",
+    "",
+    "VERIFICATION FAILED at stage '5-hand-proofs': exit status 1",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "checks/check_manuscript_consistency.py prints valid success text, then exits 1",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "==> logs/verify_all/run-20261218T001918Z-1102/5b-manuscript.out <==",
+    "{\"checker\": \"manuscript\", \"comparisons\": [{\"id\": \"A.blocks\", \"printed\": [[0, 1, 12], [0, 2, 11], [0, 4, 7], [0, 6, 10], [0, 8, 9], [1, 2, 10], [1, 3, 9], [1, 6, 11], [1, 7, 8], [2, 5, 8], [2, 6, 12], [2, 7, 9], [3, 4, 10], [3, 5, 11], [3, 6, 7], [3, 8, 12], [4, 5, 12], [4, 6, 8], [4, 9, 11], [5, 6, 9], [5, 7, 10], [7, 11, 12], [8, 10, 11], [9, 10, 12]], \"computed\": [[0, 1, 12], [0, 2, 11], [0, 4, 7], [0, 6, 10], [0, 8, 9], [1, 2, 10], [1, 3, 9], [1, 6, 11], [1, 7, 8], [2, 5, 8], [2, 6, 12], [2, 7, 9], [3, 4, 10], [3, 5, 11], [3, 6, 7], [3, 8, 12], [4, 5, 12], [4, 6, 8], [4, 9, 11], [5, 6, 9], [5, 7, 10], [7, 11, 12], [8, 10, 11], [9, 10, 12]], \"result\": \"PASS\"}, {\"id\": \"A.point_labels\", \"printed\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], \"computed\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], \"result\": \"PASS\"}, {\"id\": \"A.coordinates\", \"printed\": [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 5, 2], [1, 6, 3], [1, 4, 6], [1, 1, 1], [1, 3, 5], [1, 4, 5], [1, 3, 2], [0, 1, 1], [1, 0, 1], [1, 1, 0]], \"computed\": [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 5, 2], [1, 6, 3], [1, 4, 6], [1, 1, 1], [1, 3, 5], [1, 4, 5], [1, 3, 2], [0, 1, 1], [1, 0, 1], [1, 1, 0]], \"result\": \"PASS\"}, {\"id\": \"A.leave_cycle\", \"printed\": [[0, 3], [0, 5], [1, 4], [1, 5], [2, 3], [2, 4]], \"computed\": [[0, 3], [0, 5], [1, 4], [1, 5], [2, 3], [2, 4]], \"result\": \"PASS\"}, {\"id\": \"A.aut_order\", \"printed\": 3, \"computed\": 3, \"result\": \"PASS\"}, {\"id\": \"B.blocks\", \"printed\": [[0, 1, 12], [0, 3, 10], [0, 4, 9], [0, 6, 7], [0, 8, 11], [1, 2, 8], [1, 5, 6], [1, 7, 10], [1, 9, 11], [2, 3, 12], [2, 5, 7], [2, 6, 11], [2, 9, 10], [3, 4, 11], [3, 6, 8], [3, 7, 9], [4, 5, 12], [4, 6, 10], [4, 7, 8], [5, 8, 9], [5, 10, 11], [6, 9, 12], [7, 11, 12], [8, 10, 12]], \"computed\": [[0, 1, 12], [0, 3, 10], [0, 4, 9], [0, 6, 7], [0, 8, 11], [1, 2, 8], [1, 5, 6], [1, 7, 10], [1, 9, 11], [2, 3, 12], [2, 5, 7], [2, 6, 11], [2, 9, 10], [3, 4, 11], [3, 6, 8], [3, 7, 9], [4, 5, 12], [4, 6, 10], [4, 7, 8], [5, 8, 9], [5, 10, 11], [6, 9, 12], [7, 11, 12], [8, 10, 12]], \"result\": \"PASS\"}, {\"id\": \"B.point_labels\", \"printed\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], \"computed\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], \"result\": \"PASS\"}, {\"id\": \"B.coordinates\", \"printed\": [[1, 0, 0], [1, 3, 7], [1, 9, 2], [0, 1, 0], [0, 0, 1], [1, 4, 10], [1, 1, 1], [1, 8, 8], [1, 8, 1], [1, 0, 8], [1, 1, 0], [0, 1, 7], [1, 4, 2]], \"computed\": [[1, 0, 0], [1, 3, 7], [1, 9, 2], [0, 1, 0], [0, 0, 1], [1, 4, 10], [1, 1, 1], [1, 8, 8], [1, 8, 1], [1, 0, 8], [1, 1, 0], [0, 1, 7], [1, 4, 2]], \"result\": \"PASS\"}, {\"id\": \"B.leave_cycle\", \"printed\": [[0, 2], [0, 5], [1, 3], [1, 4], [2, 4], [3, 5]], \"computed\": [[0, 2], [0, 5], [1, 3], [1, 4], [2, 4], [3, 5]], \"result\": \"PASS\"}, {\"id\": \"B.aut_order\", \"printed\": 6, \"computed\": 6, \"result\": \"PASS\"}, {\"id\": \"census_row.C6\", \"printed\": [191, 10442880, 102960, 1075198924800, 1075198924800], \"computed\": [191, 10442880, 102960, 1075198924800, 1075198924800], \"result\": \"PASS\"}, {\"id\": \"census_row.2C3\", \"printed\": [32, 9072000, 17160, 155675520000, 155675520000], \"computed\": [32, 9072000, 17160, 155675520000, 155675520000], \"result\": \"PASS\"}, {\"id\": \"census_row.bowtie\", \"printed\": [44, 12096000, 19305, 233513280000, 233513280000], \"computed\": [44, 12096000, 19305, 233513280000, 233513280000], \"result\": \"PASS\"}, {\"id\": \"census.proposition_4_1\", \"printed\": true, \"computed\": true, \"result\": \"PASS\"}, {\"id\": \"certs.table_row_forced\", \"printed\": [19, 6, 2], \"computed\": [19, 6, 2], \"result\": \"PASS\"}, {\"id\": \"certs.table_row_lift\", \"printed\": [172, 26, 42], \"computed\": [172, 26, 42], \"result\": \"PASS\"}, {\"id\": \"certs.lift_and_D1_counts\", \"printed\": [240, 65], \"computed\": [240, 65], \"result\": \"PASS\"}, {\"id\": \"certs.prime_range\", \"printed\": [41, 2, 2035756033], \"computed\": [41, 2, 2035756033], \"result\": \"PASS\"}, {\"id\": \"certs.parameter_counts\", \"printed\": [261, 6], \"computed\": [261, 6], \"result\": \"PASS\"}, {\"id\": \"certs.forced_total\", \"printed\": true, \"computed\": true, \"result\": \"PASS\"}], \"n_comparisons\": 20, \"ALL_OK\": true}",
+    "",
+    "==> logs/verify_all/run-20261218T001918Z-1102/5b-manuscript.err <==",
+    "   -> 5b-manuscript: FAILED (exit status 1)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': exit status 1",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "control harness prints a valid summary, then exits 1",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "==> logs/verify_all/run-20261218T001939Z-1132/6-controls.out <==",
+    "{\"type\": \"summary\", \"n_negative\": 89, \"n_positive\": 5, \"n_self_tests\": 28, \"ALL_REJECTED_FOR_STATED_REASON\": true, \"ALL_POSITIVES_ACCEPTED\": true, \"HARNESS_SELF_TESTS_OK\": true, \"ALL_OK\": true}",
+    "",
+    "==> logs/verify_all/run-20261218T001939Z-1132/6-controls.err <==",
+    "   -> 6-controls: FAILED (exit status 1)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': exit status 1",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "Lean generator writes the correct bytes, then exits 1",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5c-lean-regeneration"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "VALID manuscript",
+    "   -> 5b-manuscript: PASSED",
+    "",
+    "== 5c-lean-regeneration",
+    "   -> 5c-lean-regeneration: FAILED (generator exit status 1)",
+    "",
+    "VERIFICATION FAILED at stage '5c-lean-regeneration': generator exit status 1",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "old success logs present and certificate checker silently fails",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "3-certificates"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "== 3-certificates",
+    "==> logs/verify_all/run-20261218T002020Z-1199/3-certificates.out <==",
+    "",
+    "==> logs/verify_all/run-20261218T002020Z-1199/3-certificates.err <==",
+    "   -> 3-certificates: FAILED (exit status 1)",
+    "",
+    "VERIFICATION FAILED at stage '3-certificates': exit status 1",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "output directory cannot be created (failed write)",
+   "intended": "nonzero exit, no banner",
+   "expected": [
+    "fail_nostage",
+    null
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "mkdir: cannot create directory 'logs/verify_all': File exists"
+   ]
+  },
+  {
+   "scenario": "certificate checker exits 0 with a wrong residual set",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "3-certificates"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 2-layouts: PASSED",
+    "",
+    "== 3-certificates",
+    "INVALID stage certs: reported not_excluded differs from the residual derived from the records",
+    "   -> 3-certificates: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '3-certificates': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "certificate checker exits 0 with incomplete JSON",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "3-certificates"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 2-layouts: PASSED",
+    "",
+    "== 3-certificates",
+    "INVALID stage certs: stdout must be exactly one line, got 0 lines",
+    "   -> 3-certificates: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '3-certificates': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "construction checker exits 0 with a wrong incidence count",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "4-constructions"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 3-certificates: PASSED",
+    "",
+    "== 4-constructions",
+    "INVALID stage constructions: char7: {'p': 7, 'layout_idx': 184, 'n_points': 13, 'pairs_distinct': 78, 'triples_checked': 286, 'zero_determinants': 23, 't_k': {'2': 6, '3': 24}, 'OK': True}",
+    "   -> 4-constructions: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '4-constructions': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "one changed data byte (manifest check active)",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "0-hashes"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "data/layouts13_24.txt: FAILED",
+    "",
+    "==> logs/verify_all/run-20261218T002110Z-1292/0-hashes.err <==",
+    "sha256sum: WARNING: 1 computed checksum did NOT match",
+    "   -> 0-hashes: FAILED (exit status 1)",
+    "",
+    "VERIFICATION FAILED at stage '0-hashes': exit status 1",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "controls skipped on request and Lean missing: must be qualified, not a full pass",
+   "intended": "exit 3, qualified summary, no banner",
+   "expected": [
+    "qualified",
+    null
+   ],
+   "exit_code": 3,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 8-hashes-after: PASSED",
+    "",
+    "== 9-final-validation",
+    "VALID final: counts layouts certs constructions hand manuscript",
+    "   -> 9-final-validation: PASSED",
+    "",
+    "PASSED WITH SKIPPED STAGES: controls  (this is NOT a full verification)",
+    "Summary: logs/verify_all/run-20261218T002110Z-1300/SUMMARY.json"
+   ]
+  },
+  {
+   "scenario": "explicit full run without Lean, from an empty output directory",
+   "intended": "exit 0, Lean reported as skipped, final validation passed",
+   "expected": [
+    "full_pass_lean_skipped",
+    null
+   ],
+   "exit_code": 0,
+   "success_banner_printed": true,
+   "passed": true,
+   "output_tail": [
+    "",
+    "ALL REQUIRED CHECKS PASSED.  (Lean stage: SKIPPED (optional; Lean not found))",
+    "NOTE: the optional Lean stage did not run, so the kernel check of the four explicit constructions is not part of this result.",
+    "Theorem: an arrangement of 13 lines with exactly 24 triple points exists over a field K",
+    "if and only if char K = 7 (layout 184) or char K = 11 (layout 192).",
+    "(The computations above support the theorem together with the written arguments of manuscript",
+    " Sections 2, 5 and 6, which are not machine-checked.)",
+    "Summary: logs/verify_all/run-20261218T002132Z-1337/SUMMARY.json"
+   ]
+  },
+  {
+   "scenario": "re-audit 1: both C6 mass fields set to zero, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "2-layouts"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 1-counts: PASSED",
+    "",
+    "== 2-layouts",
+    "INVALID stage layouts: C6: reported mass fields differ from the recomputed values",
+    "   -> 2-layouts: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '2-layouts': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "re-audit 2: manuscript output containing only ALL_OK, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: malformed JSON: Expecting value: line 1 column 1 (char 0)",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "re-audit 3: contradictory failure line followed by a valid result, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: stdout must be exactly one line, got 2 lines",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "re-audit 4: duplicate JSON key with conflicting record counts, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "3-certificates"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 2-layouts: PASSED",
+    "",
+    "== 3-certificates",
+    "INVALID stage certs: duplicate JSON key(s) ['records']",
+    "   -> 3-certificates: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '3-certificates': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "re-audit 5: per-test control log containing only an empty JSON object, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5c-lean-regeneration: PASSED",
+    "",
+    "== 6-controls",
+    "INVALID stage controls: per-test log must hold exactly the negative, positive and self-test rows of the spec, in order, then one summary",
+    "   -> 6-controls: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "re-audit 6: forty identical hand-proof checks, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5-hand-proofs"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 4-constructions: PASSED",
+    "",
+    "== 5-hand-proofs",
+    "INVALID stage hand: check 2: {'id': 2, 'name': 'Layout A: every block used in the proof is a block of layout 184', 'result': 'PASS'}",
+    "   -> 5-hand-proofs: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5-hand-proofs': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "automorphism file disagrees with the census output, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "2-layouts"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 1-counts: PASSED",
+    "",
+    "== 2-layouts",
+    "INVALID stage layouts: aut.json differs from the per-layout automorphism orders",
+    "   -> 2-layouts: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '2-layouts': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "manuscript result consistent with itself but not with the census stage, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: A.aut_order: computed 1 but the inputs give 3",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "valid result with a traceback on stderr, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "4-constructions"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 3-certificates: PASSED",
+    "",
+    "== 4-constructions",
+    "INVALID stage constructions: stderr is not empty: 'Traceback (most recent call last):\\n'",
+    "   -> 4-constructions: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '4-constructions': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "control summary claims success while one per-test record failed, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5c-lean-regeneration: PASSED",
+    "",
+    "== 6-controls",
+    "INVALID stage controls: negative row 1: recorded verdict 'WRONG_REASON'/False but the evidence gives 'OK'/True",
+    "   -> 6-controls: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "certificate result with one per-record entry missing, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "3-certificates"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 2-layouts: PASSED",
+    "",
+    "== 3-certificates",
+    "INVALID stage certs: per_record cardinality",
+    "   -> 3-certificates: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '3-certificates': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "skipped hash stage is reported as qualified, never as a full pass",
+   "intended": "exit 3, hashes listed as skipped, no banner",
+   "expected": [
+    "qualified_hash",
+    null
+   ],
+   "exit_code": 3,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 7-lean: PASSED",
+    "",
+    "== 9-final-validation",
+    "VALID final: counts layouts certs constructions hand manuscript lean",
+    "   -> 9-final-validation: PASSED",
+    "",
+    "PASSED WITH SKIPPED STAGES: hashes controls  (this is NOT a full verification)",
+    "Summary: logs/verify_all/run-20261218T002752Z-1780/SUMMARY.json"
+   ]
+  },
+  {
+   "scenario": "A: control 1 carries control 2's evidence (skipped negative), exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5c-lean-regeneration: PASSED",
+    "",
+    "== 6-controls",
+    "INVALID stage controls: negative row 1: recorded verdict 'OK'/True but the evidence gives 'ARGV_MISMATCH'/False",
+    "   -> 6-controls: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "A: control 43 carries control 44's evidence (adjacent keys), exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5c-lean-regeneration: PASSED",
+    "",
+    "== 6-controls",
+    "INVALID stage controls: negative row 43: recorded verdict 'OK'/True but the evidence gives 'ARGV_MISMATCH'/False",
+    "   -> 6-controls: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "A: certificate positive validated as the hand-proof stage, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5c-lean-regeneration: PASSED",
+    "",
+    "== 6-controls",
+    "INVALID stage controls: positive 'certificates': recorded verdict 'OK' but the evidence gives 'STAGE_MISMATCH'",
+    "   -> 6-controls: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "A: self-test classification null, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5c-lean-regeneration: PASSED",
+    "",
+    "== 6-controls",
+    "INVALID stage controls: self-test 'unrelated exception': classification None vs required 'CRASH (traceback)'",
+    "   -> 6-controls: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "A: traceback marker inside a rejection detail, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5c-lean-regeneration: PASSED",
+    "",
+    "== 6-controls",
+    "INVALID stage controls: negative row 30: recorded verdict 'OK'/True but the evidence gives 'CRASH (traceback)'/False",
+    "   -> 6-controls: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "A: blank target pattern with a blank changed path, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5c-lean-regeneration: PASSED",
+    "",
+    "== 6-controls",
+    "INVALID stage controls: negative row 30: recorded expectation differs from the spec",
+    "   -> 6-controls: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "A: diagnostic names record 192 for the mutation of record 40, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "6-controls"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5c-lean-regeneration: PASSED",
+    "",
+    "== 6-controls",
+    "INVALID stage controls: negative row 1: recorded verdict 'OK'/True but the evidence gives \"DETAIL_NOT_BOUND RATIONAL_IDENTITY_INVALID '^record 40\\\\\\\\b'\"/False",
+    "   -> 6-controls: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '6-controls': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "B: B.coordinates empty on both sides, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: B.coordinates: computed [] but the inputs give [[1, 0, 0], [1, 3, 7], [1, 9, 2], [0, 1, 0], [0, 0, 1], [1, 4, 10], [1, 1, 1], [1, 8, 8], [1, 8, 1], [1, 0, 8], [1, 1, 0], [0, 1, 7], [1, 4, 2]]",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "B: census.proposition_4_1 false on both sides, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: census.proposition_4_1: computed False but the inputs give True",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "B: certs.forced_total 0 on both sides, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: certs.forced_total: computed 0 but the inputs give True",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "B: certs.parameter_counts [267, 0] on both sides, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: certs.parameter_counts: computed [267, 0] but the inputs give [261, 6]",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "B: certs.forced_total false on both sides, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: certs.forced_total: computed False but the inputs give True",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "B: correctly sized but wrong coordinate list for B, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: B.coordinates: computed [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]] but the inputs give [[1, 0, 0], [1, 3, 7], [1, 9, 2], [0, 1, 0], [0, 0, 1], [1, 4, 10], [1, 1, 1], [1, 8, 8], [1, 8, 1], [1, 0, 8], [1, 1, 0], [0, 1, 7], [1, 4, 2]]",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "B: layouts A and B swapped (blocks, coordinates, leave), exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: A.blocks: computed [[0, 1, 12], [0, 3, 10], [0, 4, 9], [0, 6, 7], [0, 8, 11], [1, 2, 8], [1, 5, 6], [1, 7, 10], [1, 9, 11], [2, 3, 12], [2, 5, 7], [2, 6, 11], [2, 9, 10], [3, 4, 11], [3, 6, 8], [3, 7, 9], [4, 5, 12], [4, 6, 10], [4, 7, 8], [5, 8, 9], [5, 10, 11], [6, 9, 12], [7, 11, 12], [8, 10, 12]] but the inputs give [[0, 1, 12], [0, 2, 11], [0, 4, 7], [0, 6, 10], [0, 8, 9], [1, 2, 10], [1, 3, 9], [1, 6, 11], [1, 7, 8], [2, 5, 8], [2, 6, 12], [2, 7, 9], [3, 4, 10], [3, 5, 11], [3, 6, 7], [3, 8, 12], [4, 5, 12], [4, 6, 8], [4, 9, 11], [5, 6, 9], [5, 7, 10], [7, 11, 12], [8, 10, 11], [9, 10, 12]]",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  },
+  {
+   "scenario": "D: A.aut_order given as the float 3.0 on both sides, exit 0",
+   "intended": "rejected at the named stage, exit 1, no success or theorem banner",
+   "expected": [
+    "fail",
+    "5b-manuscript"
+   ],
+   "exit_code": 1,
+   "success_banner_printed": false,
+   "passed": true,
+   "output_tail": [
+    "   -> 5-hand-proofs: PASSED",
+    "",
+    "== 5b-manuscript",
+    "INVALID stage manuscript: A.aut_order: computed 3.0 but the inputs give 3",
+    "   -> 5b-manuscript: FAILED (invalid structured output)",
+    "",
+    "VERIFICATION FAILED at stage '5b-manuscript': invalid structured output",
+    "THEOREM NOT CONFIRMED"
+   ]
+  }
+ ],
+ "final_validator_substitutions": [
+  {
+   "substitution": "A: control 1 carries control 2's evidence (skipped negative)",
+   "file": "controls_per_test.jsonl",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmp622ruekk/run: negative row 1: recorded verdict 'OK'/True but the evidence gives 'ARGV_MISMATCH'/False",
+   "passed": true
+  },
+  {
+   "substitution": "A: control 43 carries control 44's evidence (adjacent keys)",
+   "file": "controls_per_test.jsonl",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpz077v679/run: negative row 43: recorded verdict 'OK'/True but the evidence gives 'ARGV_MISMATCH'/False",
+   "passed": true
+  },
+  {
+   "substitution": "A: certificate positive validated as the hand-proof stage",
+   "file": "controls_per_test.jsonl",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpmzsa_j1m/run: positive 'certificates': recorded verdict 'OK' but the evidence gives 'STAGE_MISMATCH'",
+   "passed": true
+  },
+  {
+   "substitution": "A: self-test classification null",
+   "file": "controls_per_test.jsonl",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmp5xzt2u5q/run: self-test 'unrelated exception': classification None vs required 'CRASH (traceback)'",
+   "passed": true
+  },
+  {
+   "substitution": "A: traceback marker inside a rejection detail",
+   "file": "controls_per_test.jsonl",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpkyjcr1t6/run: negative row 30: recorded verdict 'OK'/True but the evidence gives 'CRASH (traceback)'/False",
+   "passed": true
+  },
+  {
+   "substitution": "A: blank target pattern with a blank changed path",
+   "file": "controls_per_test.jsonl",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpiqyts6dh/run: negative row 30: recorded expectation differs from the spec",
+   "passed": true
+  },
+  {
+   "substitution": "A: diagnostic names record 192 for the mutation of record 40",
+   "file": "controls_per_test.jsonl",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpknuq_mqb/run: negative row 1: recorded verdict 'OK'/True but the evidence gives \"DETAIL_NOT_BOUND RATIONAL_IDENTITY_INVALID '^record 40\\\\\\\\b'\"/False",
+   "passed": true
+  },
+  {
+   "substitution": "B: B.coordinates empty on both sides",
+   "file": "5b-manuscript.out",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmp05ft099m/run: B.coordinates: computed [] but the inputs give [[1, 0, 0], [1, 3, 7], [1, 9, 2], [0, 1, 0], [0, 0, 1], [1, 4, 10], [1, 1, 1], [1, 8, 8], [1, 8, 1], [1, 0, 8], [1, 1, 0], [0, 1, 7], [1, 4, 2]]",
+   "passed": true
+  },
+  {
+   "substitution": "B: census.proposition_4_1 false on both sides",
+   "file": "5b-manuscript.out",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpvixrs1rw/run: census.proposition_4_1: computed False but the inputs give True",
+   "passed": true
+  },
+  {
+   "substitution": "B: certs.forced_total 0 on both sides",
+   "file": "5b-manuscript.out",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmp2t995jgy/run: certs.forced_total: computed 0 but the inputs give True",
+   "passed": true
+  },
+  {
+   "substitution": "B: certs.parameter_counts [267, 0] on both sides",
+   "file": "5b-manuscript.out",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpc9mdzinr/run: certs.parameter_counts: computed [267, 0] but the inputs give [261, 6]",
+   "passed": true
+  },
+  {
+   "substitution": "B: certs.forced_total false on both sides",
+   "file": "5b-manuscript.out",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpybt_e0wy/run: certs.forced_total: computed False but the inputs give True",
+   "passed": true
+  },
+  {
+   "substitution": "B: correctly sized but wrong coordinate list for B",
+   "file": "5b-manuscript.out",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmp4q__ubgv/run: B.coordinates: computed [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]] but the inputs give [[1, 0, 0], [1, 3, 7], [1, 9, 2], [0, 1, 0], [0, 0, 1], [1, 4, 10], [1, 1, 1",
+   "passed": true
+  },
+  {
+   "substitution": "B: layouts A and B swapped (blocks, coordinates, leave)",
+   "file": "5b-manuscript.out",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpz8dtw1xz/run: A.blocks: computed [[0, 1, 12], [0, 3, 10], [0, 4, 9], [0, 6, 7], [0, 8, 11], [1, 2, 8], [1, 5, 6], [1, 7, 10], [1, 9, 11], [2, 3, 12], [2, 5, 7], [2, 6, 11], [2, 9, 10], [3, 4, 11], [3, 6, 8], [3, 7, 9], [4, 5, 12], [4, 6, 10], [4, 7, 8], [5, 8, 9], [5, 10, 11], ",
+   "passed": true
+  },
+  {
+   "substitution": "D: A.aut_order given as the float 3.0 on both sides",
+   "file": "5b-manuscript.out",
+   "intended": "final validator exit 1 (INVALID)",
+   "exit_code": 1,
+   "validator_output": "INVALID final /tmp/tmpjd56wj8t/run: A.aut_order: computed 3.0 but the inputs give 3",
+   "passed": true
+  }
+ ],
+ "summary": {
+  "n_scenarios": 42,
+  "n_final_substitutions": 15,
+  "ALL_OK": true
+ }
+}

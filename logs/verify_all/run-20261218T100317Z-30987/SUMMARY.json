@@ -1,0 +1,17 @@
+{
+  "run_dir": "logs/verify_all/run-20261218T100317Z-30987",
+  "stages": {
+    "0-hashes": "PASSED",
+    "1-counts": "PASSED",
+    "2-layouts": "PASSED",
+    "3-certificates": "PASSED",
+    "4-constructions": "PASSED",
+    "5-hand-proofs": "PASSED",
+    "5b-manuscript": "PASSED",
+    "5c-lean-regeneration": "PASSED",
+    "6-controls": "PASSED",
+    "7-lean": "PASSED",
+    "8-hashes-after": "PASSED",
+    "9-final-validation": "PASSED"
+  }
+}

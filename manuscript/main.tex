@@ -1,0 +1,549 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}\usepackage[utf8]{inputenc}\DeclareUnicodeCharacter{2119}{\ensuremath{\mathbb{P}}}\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}\DeclareUnicodeCharacter{2228}{\ensuremath{\lor}}
+\usepackage{amssymb,amsmath,amsthm,graphicx,booktabs,hyperref,enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{mainthm}{Main Theorem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareMathOperator{\chr}{char}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Aut}{Aut}
+
+\title[Thirteen lines with twenty-four triple points]{Thirteen lines with twenty-four triple points exist exactly in characteristics 7 and 11}
+
+\author{Michael Haislip}\address{Independent researcher}
+\thanks{Version 1.0.0, 18 December 2026. Michael Haislip initiated and coordinated this research as an independent researcher. The mathematics, computations, Lean formalization and text were produced by an AI system; see Section~\ref{sec:ai} for the full disclosure. This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). Data, certificates, software and the Lean proof: \url{https://github.com/michaelhaislip/13-line-arrangements-public}.}
+
+\keywords{line arrangement, triple points, orchard problem, matroid realizability, partial triple system, positive characteristic, computer-assisted proof}
+\subjclass[2020]{Primary 52C30; Secondary 05B30, 14N20, 51E20}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+K\"uhne, Szemberg and Tutaj-Gasi\'nska asked whether there is an arrangement of $13$ lines, over some field, with $24$ triple points. We show that such an arrangement exists over a field $K$ if and only if $\chr K\in\{7,11\}$. In each of the two characteristics there is exactly one arrangement up to projective equivalence and relabelling, and it is defined over the prime field. Combined with their upper bound this gives $T_3(13)=24$. A double-counting argument reduces the problem to $267$ isomorphism classes of partial triple systems, whose completeness we confirm with an orbit-counting identity. For $265$ classes we exclude every characteristic with explicit polynomial identities: for $27$ an identically vanishing determinant forces an extra collinearity, and for $238$ a Nullstellensatz-type identity with rational cofactors (right-hand side $1$, denominators dividing an integer $D$) is complemented by an identity modulo $p$ for every prime $p$ dividing $D$. These certificates can be checked by a short program that uses only exact integer and rational arithmetic and no computer algebra system. For the two remaining classes we give short proofs by hand, which locate the characteristic through the identities $9(t^2+t+1)=7$ when $3t=-2$, and $49(t^2+3t+1)=11$ when $7t=-2$. All data, certificates and checkers are provided. The full theorem, including uniqueness, is also formalized in Lean~4 with Mathlib and checked by the Lean kernel, using only Lean's three standard axioms; the formal proof replaces the orbit-counting check by a kernel-checked isomorphism-merged search and the hand proofs by modular ideal-membership certificates. Over the real numbers the non-existence part re-derives, by a SAT-free route, the case of $24$ lines in recent claims about the real orchard problem for $13$ points.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Context and the question}\label{sec:intro}
+
+For a finite set of lines $\mathcal L$ in a projective plane, let $t_k(\mathcal L)$ be the number of points where exactly $k$ lines of $\mathcal L$ meet. The classical \emph{orchard problem} asks for the largest number of $3$-point lines spanned by $n$ points in the real plane. In dual form, it asks for the largest number of triple points of $n$ real lines. Burr, Gr\"unbaum and Sloane~\cite{BGS} gave constructions and upper bounds; for $n=13$ their table leaves the range $22$--$24$.
+
+K\"uhne, Szemberg and Tutaj-Gasi\'nska~\cite{KST} removed the restriction to the reals. For a positive integer $s$ they define
+\[
+T_3(s)=\max_{\mathcal L} t_3(\mathcal L),
+\]
+where the maximum is taken over all arrangements $\mathcal L$ of $s$ lines, ``with no restriction on the underlying field''. Here $t_3(\mathcal L)$ is the number of points where \emph{exactly} three lines meet. They determined $T_3(s)$ for several $s$. For $s=13$ they showed $23\le T_3(13)\le 24$: the lower bound comes from an arrangement over $\F_7$ found with OSCAR. They stated as open whether there exist arrangements with ``$13$ lines and $24$ triple points'' \cite[Introduction, Open problems; Section~4, proof of Theorem~B(ii$'$)]{KST}.
+
+We answer this question.
+
+\begin{mainthm}
+Let $K$ be a field. There is an arrangement of $13$ distinct lines in $\PP^2(K)$ with exactly $24$ points where exactly three of the lines meet if and only if $\chr K=7$ or $\chr K=11$. In each of these characteristics such an arrangement is unique up to projective transformations of $\PP^2(K)$ and relabelling of the lines (as a set of $K$-rational lines; we make no scheme-theoretic statement about the realization space). Its lines can be defined over the prime field, and it has $6$ double points and no point of multiplicity $\ge4$.
+\end{mainthm}\noindent Every statement of the Main Theorem is proved in Lean~4 and checked by the Lean kernel (Section~\ref{sec:lean}, Table~\ref{tab:lean}). The written proof in Sections~\ref{sec:defs}--\ref{sec:certs} is the human-readable account; the formal proof follows it, except for two steps that it carries out by other certified computations.
+
+\begin{corollary}\label{cor:T3}
+$T_3(13)=24$, attained only in characteristics $7$ and $11$. Over every field of characteristic $0$, and over every field of characteristic $p\notin\{7,11\}$, a set of $13$ lines has at most $23$ triple points.
+\end{corollary}
+\begin{proof}
+The upper bound $T_3(13)\le24$ is from~\cite{KST}. The rest is the Main Theorem. (This deduction and the bound of~\cite{KST} are not formalized; see Section~\ref{sec:lean}.)
+\end{proof}
+
+\begin{remark}[Relation to the real orchard problem]\label{rem:real}
+Recent unrefereed work by independent groups claims to settle the real orchard values $t_3(13)=22$, $t_3(14)=26$, $t_3(15)=31$~\cite{AW}, and $t_3(17)$--$t_3(19)$~\cite{KY}, with SAT-based certificates. We do not claim any of these values. Our characteristic-$0$ statement contains the real case of $24$, so it re-proves the part ``no $13$ real lines with $24$ triple points'' without SAT solvers or pseudoline enumeration. Excluding $23$ over $\mathbb R$ is a different question: it is realizable in characteristic $7$~\cite{KST}, and our methods do not address it.
+\end{remark}
+
+%=====================================================================
+\section{Definitions and the dual reformulation}\label{sec:defs}
+
+Throughout, $K$ is a field and $\PP^2(K)$ the projective plane over $K$. A line $L$ is the zero set of a nonzero linear form $\ell=a x+b y+c z$; we call $[\ell]=(a:b:c)\in\PP^2(K)$ its \emph{dual point}. An \emph{arrangement} is a finite set of distinct lines. Three lines $L_i,L_j,L_k$ pass through a common point iff
+\[
+\det(\ell_i,\ell_j,\ell_k)=0.
+\]
+Hence a point of $\PP^2(K)$ lies on exactly $m$ lines of $\mathcal L$ iff the corresponding $m$ dual points are exactly the dual points on one line of the dual plane. Thus:
+
+\begin{lemma}[Duality]\label{lem:dual}
+Arrangements $\mathcal L$ of $13$ lines in $\PP^2(K)$ with $t_3(\mathcal L)=24$ correspond bijectively (by $L\mapsto[\ell]$) to sets $\mathcal P$ of $13$ distinct points of $\PP^2(K)$ such that exactly $24$ lines of $\PP^2(K)$ contain exactly three points of $\mathcal P$. Projective equivalence is preserved.
+\end{lemma}
+
+From now on we work with points. For a set $\mathcal P$ of $13$ points, let $\tau_k$ be the number of lines containing exactly $k$ points of $\mathcal P$ ($k\ge2$).
+
+\begin{definition}
+A \emph{layout} is a set $\mathcal B$ of $24$ three-element subsets (\emph{blocks}) of $\{0,\dots,12\}$ such that any two points lie in at most one block. In other words, it is a partial triple system PTS$(13,24)$. The \emph{leave} of $\mathcal B$ is the graph on $\{0,\dots,12\}$ whose edges are the $6$ pairs that lie in no block. A \emph{realization} of $\mathcal B$ over $K$ is an injective map $i\mapsto P_i\in\PP^2(K)$ such that for every triple $T$:
+\[
+P_a,P_b,P_c\ \text{collinear}\iff T=\{a,b,c\}\in\mathcal B.
+\]
+Two layouts are \emph{isomorphic} if a permutation of $\{0,\dots,12\}$ maps one onto the other.
+\end{definition}
+
+\begin{lemma}[Combinatorial reduction; valid over every field]\label{lem:reduction}
+Let $\mathcal P$ be $13$ distinct points of $\PP^2(K)$ with $\tau_3=24$. Then $\tau_2=6$ and $\tau_k=0$ for $k\ge4$. After any labelling of $\mathcal P$ by $\{0,\dots,12\}$, the $3$-point lines form a layout $\mathcal B$ and the labelling is a realization of $\mathcal B$. The leave of $\mathcal B$ is a $6$-cycle $C_6$, two disjoint triangles $2C_3$, or two triangles sharing one vertex (a ``bowtie''). Conversely, every realization of a layout is a set of $13$ points with $\tau_3=24$.
+\end{lemma}
+
+\begin{proof}
+Every pair of points spans exactly one line, so
+\[
+\sum_{k\ge2}\binom k2\tau_k=\binom{13}2=78 .
+\]
+The $3$-point lines account for $3\cdot24=72$ pairs, so $\sum_{k\ne3}\binom k2\tau_k=6$. Hence $\tau_k=0$ for $k\ge5$ (as $\binom52=10$) and $\tau_4\le1$.
+
+Suppose $\tau_4=1$. Then $\tau_2=0$. Take a point $P$ on the $4$-point line. The other $12$ points consist of $3$ on that line and $9$ more. Each of the $9$ lies on the line through $P$, which is a $3$-point line containing exactly two of them. So $9$ would be even, a contradiction. Hence $\tau_4=0$ and $\tau_2=6$.
+
+Collinear triples are now exactly the triples on $3$-point lines, so the labelling is a realization of the layout $\mathcal B$ of $3$-point lines. Each point lies in $r$ blocks and has degree $12-2r$ in the leave, which is even. A graph with $6$ edges and all degrees even is an edge-disjoint union of cycles (Veblen). Since cycles have at least $3$ edges, this is one $6$-cycle, or two triangles. Two edge-disjoint triangles share at most one vertex.
+
+Conversely, in a realization the collinear triples are exactly the $24$ blocks. No four points are collinear, since that would give four collinear triples, i.e.\ two blocks sharing two points. So the $24$ block lines are distinct and each contains exactly three points.
+\end{proof}
+
+Together with Lemma~\ref{lem:dual}, the Main Theorem becomes a statement about which layouts are realizable over which fields.
+
+%=====================================================================
+\section{The two arrangements}\label{sec:constructions}
+
+Up to isomorphism, the following two layouts are realizable. We number the $267$ layouts $0,\dots,266$ as in the data file \texttt{data/layouts13\_24.txt}.
+
+\medskip
+\noindent\textbf{Layout A} (\#184, leave $C_6$: $0\!-\!3\!-\!2\!-\!4\!-\!1\!-\!5\!-\!0$, $|\Aut|=3$). Blocks:
+\begin{center}\small
+\begin{tabular}{l}
+0\,1\,12, 0\,2\,11, 0\,4\,7, 0\,6\,10, 0\,8\,9, 1\,2\,10, 1\,3\,9, 1\,6\,11, 1\,7\,8, 2\,5\,8, 2\,6\,12, 2\,7\,9,\\
+3\,4\,10, 3\,5\,11, 3\,6\,7, 3\,8\,12, 4\,5\,12, 4\,6\,8, 4\,9\,11, 5\,6\,9, 5\,7\,10, 7\,11\,12, 8\,10\,11, 9\,10\,12.
+\end{tabular}
+\end{center}
+A realization over $\F_7$:
+\[
+\begin{array}{llll}
+P_0=(1:0:0),& P_1=(0:1:0),& P_2=(0:0:1),& P_3=(1:5:2),\\ P_4=(1:6:3),& P_5=(1:4:6),& P_6=(1:1:1),& P_7=(1:3:5),\\ P_8=(1:4:5),& P_9=(1:3:2),& P_{10}=(0:1:1),& P_{11}=(1:0:1),\\ P_{12}=(1:1:0).
+\end{array}
+\]
+
+\noindent\textbf{Layout B} (\#192, leave $C_6$: $0\!-\!2\!-\!4\!-\!1\!-\!3\!-\!5\!-\!0$, $|\Aut|=6$). Blocks:
+\begin{center}\small
+\begin{tabular}{l}
+0\,1\,12, 0\,3\,10, 0\,4\,9, 0\,6\,7, 0\,8\,11, 1\,2\,8, 1\,5\,6, 1\,7\,10, 1\,9\,11, 2\,3\,12, 2\,5\,7, 2\,6\,11,\\
+2\,9\,10, 3\,4\,11, 3\,6\,8, 3\,7\,9, 4\,5\,12, 4\,6\,10, 4\,7\,8, 5\,8\,9, 5\,10\,11, 6\,9\,12, 7\,11\,12, 8\,10\,12.
+\end{tabular}
+\end{center}
+A realization over $\F_{11}$:
+\[
+\begin{array}{llll}
+P_0=(1:0:0),& P_1=(1:3:7),& P_2=(1:9:2),& P_3=(0:1:0),\\ P_4=(0:0:1),& P_5=(1:4:10),& P_6=(1:1:1),& P_7=(1:8:8),\\ P_8=(1:8:1),& P_9=(1:0:8),& P_{10}=(1:1:0),& P_{11}=(0:1:7),\\ P_{12}=(1:4:2).
+\end{array}
+\]
+
+\begin{proposition}\label{prop:exist}
+For $p=7$ (resp.\ $p=11$), the points above are pairwise distinct in $\PP^2(\F_p)$. Their collinear triples are exactly the blocks of Layout A (resp.\ B). Consequently, over every field $K$ of characteristic $p$, the $13$ lines with these coefficient vectors form an arrangement with $t_3=24$, $t_2=6$ and no point of multiplicity $\ge4$.
+\end{proposition}
+
+\begin{proof}
+There are $\binom{13}3=286$ determinants modulo $p$ and $78$ cross products to check. This is a finite computation; we give it in \texttt{checks/check\_constructions.py} (plain integers) and, independently, as a kernel-checked Lean~4 proof by \texttt{decide} in Lean core, without Mathlib (\texttt{lean/Constructions.lean}; with Lean~4.26.0, \texttt{\#print axioms} reports no axioms). The same incidences are also part of the full formalization of Section~\ref{sec:lean}. For a field $K$ of characteristic $p$, we have $\F_p\subseteq K$. A determinant or cross product of vectors with entries in $\F_p$ is computed inside $\F_p$, so all incidences and non-incidences persist over $K$. Lemmas~\ref{lem:reduction} and~\ref{lem:dual} then give the arrangement.
+\end{proof}
+
+\begin{remark}[Affine version]\label{rem:affine}
+KST work with lines in the projective plane. If one asks instead for $13$ lines in the affine plane $K^2$ with $24$ affine triple points, the answer changes only for the prime fields. Take the projective closure: the $24$ affine triple points remain points of multiplicity exactly three, and by the bound $T_3(13)\le24$ of~\cite{KST} there are no others. So the closure is one of our two arrangements, and the line at infinity is a line of $\PP^2(K)$, not among the $13$, avoiding the $24$ triple points. Dually this is a point outside the $13$ dual points and outside the $24$ block lines. These cover at most $13+24(q+1)<q^2+q+1$ points of $\PP^2(\F_q)$ when $q\ge 49$, and they never cover $\PP^2(K)$ for infinite $K$. A direct search (\texttt{checks/affine\_variant.py}) shows that no admissible point exists over $\F_7$ or over $\F_{11}$. Hence the affine version holds exactly over the fields of characteristic $7$ or $11$ other than $\F_7$ and $\F_{11}$.
+\end{remark}
+
+Figure~\ref{fig:incidence} shows the two layouts. Figure~\ref{fig:F7} shows Layout~A in an affine chart of $\PP^2(\F_7)$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/incidence.pdf}
+\caption{Block--point incidence of the two realizable layouts. Rows are the $24$ blocks (three-point lines of the dual configuration, i.e.\ triple points of the arrangement). Columns are the $13$ points (lines of the arrangement).}
+\label{fig:incidence}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/char7_points.pdf}
+\caption{Layout A over $\F_7$ in the chart $z\neq0$. $P_0,P_1,P_{12}$ lie on the line at infinity.}
+\label{fig:F7}
+\end{figure}
+
+%=====================================================================
+\section{Combinatorial classification}\label{sec:classification}
+
+\begin{proposition}\label{prop:267}
+Up to isomorphism there are exactly $267$ layouts: $191$ with leave $C_6$, $32$ with leave $2C_3$ and $44$ with leave a bowtie. Their automorphism groups have orders in $\{1,2,3,6\}$.
+\end{proposition}
+
+The list was produced by an exhaustive exact-cover enumeration with canonical-form deduplication (\texttt{src/enum\_pts\_leave.py}, using igraph/BLISS). That search uses two symmetry reductions: it fixes the six blocks through one point outside the leave to $\{0,1,2\},\{0,3,4\},\dots,\{0,11,12\}$ (valid because these blocks partition the other twelve points, and any such partition can be moved to the standard one by a relabelling fixing $0$), and second, it keeps one leave per orbit under the stabilizer of that row. The leave cannot contain a pair $\{2i-1,2i\}$, since these are covered by blocks through $0$, so it is a graph of the given type on $\{1,\dots,12\}$ avoiding these six pairs ($41\,120$ graphs in total). The relabellings fixing $0$ and the fixed row form the group $\Z_2\wr S_6$ (permute the six pairs, swap within them); the search keeps one leave from each of its orbits ($16$ representatives), found by canonical labelling of the graph made of the six fixed pairs and the leave, with the two kinds of edges coloured differently. One representative per orbit suffices: such a relabelling $g$ maps every system with the fixed row and leave $L$ to an isomorphic system with the same fixed row and leave $g(L)$, so the systems over the representative already meet every isomorphism class that occurs over the whole orbit. A second search (\texttt{src/crosscheck\_pts13\_24.py}: Steiner-system completion for $2C_3$ and bowtie, SAT model enumeration for $C_6$) uses a different normal form but \emph{imports the same canonical-form and leave-classification functions}, so an error in those functions could affect both searches. We therefore do not rely on either program. Completeness follows from the orbit-counting identity below, which is checked by code that shares nothing with the generators: a separate C counter of labelled systems and a separate isomorphism and automorphism checker. The identity requires both correct labelled counts and pairwise non-isomorphic listed classes; both are verified.
+
+\begin{proof}
+Fix a leave type $X\in\{C_6,2C_3,\text{bowtie}\}$ and a fixed copy $L_X$ of it on $\{0,\dots,12\}$. Let $N(X)$ be the number of layouts on $\{0,\dots,12\}$ whose leave is exactly $L_X$. Equivalently, $N(X)$ is the number of decompositions of the $72$ edges of $K_{13}\setminus L_X$ into $24$ triangles. The number of copies of $X$ in $K_{13}$ is
+\[
+c(C_6)=\tfrac{13!}{7!\cdot12}=102960,\qquad c(2C_3)=\tbinom{13}{6}\cdot10=17160,\qquad c(\text{bowtie})=13\cdot\tbinom{12}4\cdot3=19305 .
+\]
+So exactly $c(X)N(X)$ labelled layouts have leave type $X$. By the orbit--stabilizer theorem, if $\mathcal B_1,\dots,\mathcal B_m$ are pairwise non-isomorphic layouts of type $X$, then
+\[
+\sum_{i=1}^m\frac{13!}{|\Aut\mathcal B_i|}\;\le\;c(X)\,N(X),
+\]
+with equality iff every layout of type $X$ is isomorphic to some $\mathcal B_i$.
+
+The checker \texttt{checks/check\_layouts.py} verifies, for the $267$ listed layouts:
+\begin{itemize}
+\item each is a layout with the stated leave type;
+\item they are pairwise non-isomorphic (by its own backtracking search);
+\item $|\Aut\mathcal B_i|$, computed by the same search;
+\item equality holds in all three cases.
+\end{itemize}
+The counts $N(X)$ come from an exhaustive depth-first count (\texttt{checks/count\_decomp.c}, 44 lines of C). It always covers the lowest uncovered pair, so each decomposition is produced exactly once. Table~\ref{tab:mass} lists the values.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+leave $X$ & classes & $N(X)$ & $c(X)$ & $c(X)N(X)$ & $\sum 13!/|\Aut|$\\
+\midrule
+$C_6$ & 191 & 10\,442\,880 & 102\,960 & 1\,075\,198\,924\,800 & 1\,075\,198\,924\,800\\
+$2C_3$ & 32 & 9\,072\,000 & 17\,160 & 155\,675\,520\,000 & 155\,675\,520\,000\\
+bowtie & 44 & 12\,096\,000 & 19\,305 & 233\,513\,280\,000 & 233\,513\,280\,000\\
+\bottomrule
+\end{tabular}
+\caption{The orbit-counting identity: the census of layouts is complete.}
+\label{tab:mass}
+\end{table}
+
+\begin{remark}[An external cross-check]
+For $X=2C_3$ or a bowtie, every layout extends uniquely to a Steiner triple system STS$(13)$ by adding the two leave triangles as blocks. Conversely, deleting two blocks of an STS$(13)$ gives such a layout. There are two STS$(13)$ up to isomorphism, with automorphism groups of orders $39$ and $6$~\cite{CR}, so there are $13!(1/39+1/6)=1\,197\,504\,000$ labelled STS$(13)$. Each has $26$ blocks, and each block meets $15$ others. This gives $130$ pairs of disjoint blocks and $195$ pairs of intersecting blocks. Hence the number of labelled layouts of type $2C_3$ is $1\,197\,504\,000\cdot130=155\,675\,520\,000$, and of bowtie type $1\,197\,504\,000\cdot195=233\,513\,280\,000$. Both agree with Table~\ref{tab:mass}, which confirms the counting program independently in two of the three cases.
+\end{remark}
+
+%=====================================================================
+\section{Non-realizability: the elimination method}\label{sec:nonreal}
+
+We now prove that, apart from Layout~A in characteristic $7$ and Layout~B in characteristic $11$, no layout is realizable over any field. The method follows the style of~\cite[Prop.~6.3]{DFHHPRT}: fix a projective frame, then construct the points one at a time as intersections of block lines. It uses at most two free parameters. We first state the general lemmas, then give the two hand proofs (Section~\ref{sec:hand}), then the computer-checked certificates for all layouts (Section~\ref{sec:certs}).
+
+\begin{lemma}[Frame]\label{lem:frame}
+Let $P_0,\dots,P_{12}$ realize a layout $\mathcal B$ over $K$, and let $a,b,c,d$ be four labels such that no three of them form a block. Then there is $g\in\PGL_3(K)$ with $gP_a=(1:0:0)$, $gP_b=(0:1:0)$, $gP_c=(0:0:1)$ and $gP_d=(1:1:1)$. The points $gP_i$ again realize $\mathcal B$.
+\end{lemma}
+\begin{proof}
+In a realization, three points are collinear only if they form a block, so $P_a,P_b,P_c,P_d$ are in general position. The fundamental theorem on projective frames holds over every field. Projective transformations preserve collinearity.
+\end{proof}
+
+\begin{definition}[Plans]\label{def:plan}
+A \emph{plan} for $\mathcal B$ is a sequence of steps that places all $13$ labels, each exactly once, starting with a frame step. The steps are:
+\begin{itemize}[leftmargin=2em]
+\item \textsf{frame} $a,b,c,d$ (no three a block): $V_a=e_1$, $V_b=e_2$, $V_c=e_3$, $V_d=e_1+e_2+e_3$;
+\item \textsf{meet} $q$, $\{q,x_1,y_1\}$, $\{q,x_2,y_2\}$ (two distinct blocks through $q$, with $x_1,y_1,x_2,y_2$ already placed): $V_q=(V_{x_1}\times V_{y_1})\times(V_{x_2}\times V_{y_2})$;
+\item \textsf{param} $q$, $\{q,x,y\}$, $u$ (a block, $x,y$ placed, $u\in\{s,t\}$ a fresh variable): $V_q=u\,V_x+V_y$.
+\end{itemize}
+The $V_q$ are vectors in $\Z[s,t]^3$. For a triple $T=\{a,b,c\}$ put $D_T=\det(V_a,V_b,V_c)\in\Z[s,t]$. We write $F_B=D_B$ for blocks $B$ and $N_T=D_T$ for non-blocks $T$.
+\end{definition}
+
+\begin{lemma}[Sequential determination]\label{lem:seq}
+Let $P_0,\dots,P_{12}$ realize $\mathcal B$ over $K$, normalized by Lemma~\ref{lem:frame} for the frame of a plan. Then there are $\sigma,\tau\in K$ such that for every label $q$, the vector $V_q(\sigma,\tau)$ is nonzero and represents $P_q$. Consequently
+\[
+F_B(\sigma,\tau)=0\ \text{for every block }B,\qquad N_T(\sigma,\tau)\neq0\ \text{for every non-block }T.
+\]
+\end{lemma}
+
+\begin{proof}
+We use induction along the plan. Write $\bar V_q$ for $V_q$ evaluated at the parameter values chosen so far.
+
+\emph{Frame:} clear.
+
+\emph{Meet:} by induction, $\bar V_{x_1}$ and $\bar V_{y_1}$ represent the distinct points $P_{x_1},P_{y_1}$. So $\bar V_{x_1}\times\bar V_{y_1}$ is a nonzero coordinate vector of the line $P_{x_1}P_{y_1}$, which passes through $P_q$ because $\{q,x_1,y_1\}$ is a block. The same holds for the second block. The two lines are distinct: otherwise the five points $q,x_1,y_1,x_2,y_2$ would be collinear, contradicting Lemma~\ref{lem:reduction}. The cross product of two distinct lines is a nonzero vector representing their common point, namely $P_q$.
+
+\emph{Param:} $P_q$ lies on the line $P_xP_y$ and $P_q\ne P_x$. Write a representative as $\alpha\bar V_x+\beta\bar V_y$ with $\beta\ne0$ and divide by $\beta$. Assign the value $\alpha/\beta$ to the parameter $u$. Every point of the line other than $P_x$ arises this way, and the resulting vector is nonzero.
+
+Finally, the representatives are nonzero, so $D_T(\sigma,\tau)=0$ iff the three points are collinear iff $T\in\mathcal B$.
+\end{proof}
+
+\begin{theorem}[Certificates]\label{thm:cert}
+Let a plan for $\mathcal B$ be given.
+\begin{enumerate}[label=(\alph*)]
+\item If $N_T=0$ in $\Z[s,t]$ for some non-block $T$, then $\mathcal B$ has no realization over any field.
+\item Suppose $\varphi_1,\dots,\varphi_r\in\Z[s,t]$ satisfy $N_{T_i}=\varphi_iQ_i$ in $\Z[s,t]$ for non-blocks $T_i$. Put $M=\prod_i\varphi_i$, and let $w$ be a new variable. If
+\[
+\sum_{B}A_B\,F_B+C\,(1-wM)=1\qquad(\ast)
+\]
+holds with $A_B,C\in\Z[\tfrac1D][s,t,w]$ for an integer $D\ge1$ (that is, every coefficient is a rational number whose denominator is a product of primes dividing $D$), then $\mathcal B$ has no realization over any field whose characteristic does not divide $D$. If $(\ast)$ holds in $\F_p[s,t,w]$, then $\mathcal B$ has no realization over any field of characteristic $p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) A polynomial that is identically zero in $\Z[s,t]$ vanishes at every point of $K^2$, for every field $K$. This contradicts $N_T(\sigma,\tau)\ne0$ in Lemma~\ref{lem:seq}.
+
+(b) In a realization, $N_{T_i}(\sigma,\tau)\neq0$, so $\varphi_i(\sigma,\tau)\ne0$ and $\mu:=M(\sigma,\tau)\ne0$. If $\chr K\nmid D$, then $D$ is invertible in $K$, so there is a unique ring homomorphism $\Z[\tfrac1D]\to K$, and it extends coefficientwise to $\Z[\tfrac1D][s,t,w]\to K[s,t,w]$. The image of $(\ast)$ is an identity in $K[s,t,w]$ with right-hand side $1$. Evaluating it at $(\sigma,\tau,\mu^{-1})$ makes every $F_B$ and $1-wM$ vanish, giving $0=1$ in $K$, a contradiction. (Equivalently one may multiply $(\ast)$ by a power $D^e$ large enough to clear all denominators, obtaining integer cofactors with right-hand side $D^e$. For our certificates $D$ is exactly the least common multiple of the denominators that occur, so $e=1$ suffices and the cleared identity has right-hand side $D$.) In characteristic $p$ with a mod-$p$ identity we use $\F_p\subseteq K$ instead: $(\ast)$ holds in $\F_p[s,t,w]\subseteq K[s,t,w]$, and the same evaluation gives $0=1$.
+\end{proof}
+
+\begin{remark}[Identities versus the geometric theorem]\label{rem:gap}
+The polynomial identities by themselves prove nothing geometric. The bridge consists of Lemmas~\ref{lem:dual}, \ref{lem:reduction}, \ref{lem:frame}, \ref{lem:seq} and Proposition~\ref{prop:267}. Apart from the finite counts in Proposition~\ref{prop:267}, these are short written arguments that the Python checker does not check; they are formalized, together with certificate soundness, in the Lean proof of Section~\ref{sec:lean}. What the Python checker checks is exactly:
+\begin{itemize}
+\item each plan is well formed (frame first, no three frame labels in a block, each step uses only placed labels, the blocks named in a step contain $q$, each parameter is used at most once, every label is placed once);
+\item $V_q$, $F_B$ and $N_T$ are recomputed from the plan, never read from the certificate;
+\item for a forced-collinearity record (kind (a), $27$ layouts): the named witness is a non-block whose determinant $N_T$ is the zero polynomial; such a record has no cofactors, no $D$ and no declared primes;
+\item for a lift record (kind (b), $240$ layouts): each factorization $N_{T_i}=\varphi_iQ_i$ holds in $\Z[s,t]$, and $\varphi_i$ is non-constant;
+\item for a lift record: $(\ast)$ holds exactly over $\Q$ (right-hand side $1$), and each mod-$p$ identity holds in $\F_p[s,t,w]$;
+\item for a lift record: $D$ is a positive integer equal to the least common multiple of the cofactor denominators, and each mod-$p$ cofactor is reduced modulo $p$ \emph{before} the identity is checked (a denominator divisible by $p$ is rejected).
+\end{itemize}
+The checker then \emph{derives}, for each layout, the residual set $R$ = \{primes dividing $D$\} minus \{primes with a verified mod-$p$ identity\}. Each lift record also carries a declared list of such primes (\texttt{uncovered\_primes}); the checker accepts the record only if the declaration equals $R$ exactly, and rejects composite entries, primes not dividing $D$, and primes that also have a mod-$p$ certificate. The reported characteristics that are not excluded are the derived sets $R$, not the declarations.
+\end{remark}
+
+%=====================================================================
+\section{Hand proofs for the two realizable layouts}\label{sec:hand}
+
+For Layouts A and B, the characteristic can be located by hand. We write $\sim$ for equality up to a nonzero scalar. A raw intersection vector of two distinct lines through distinct points is nonzero, so any polynomial factor divided out of it is nonzero at the realization. The normalized vectors below never vanish: each has a coordinate equal to $\pm1$, or two coordinates with resultant $\pm1$. So they still represent the same points. The displayed vectors, determinants and identities below are re-derived by \texttt{checks/check\_hand\_proofs.py} with integer polynomial arithmetic ($40$ named checks). Points written in colon notation $(a:b:c)$ are projective points, and ``$=$'' or ``$\sim$'' between them means equality of points; the script checks these by projective equality (the cross product of the two polynomial vectors vanishes identically). Only two raw intersection vectors are compared coefficient by coefficient: $P_1P_7\cap P_{10}P_{11}$ for $P_8$ of Layout~A, and the raw vector of $P_0P_7\cap P_3P_{10}$ in Proposition~\ref{prop:A}, including the factor $-(t-1)$. Determinants are checked up to sign, which is all the argument uses. These formulas are hard-coded in that script; it does not parse this text, and it does not check the surrounding prose.
+
+\begin{proposition}\label{prop:A}
+If Layout A is realizable over $K$, then $\chr K=7$. Moreover, the realization is unique up to $\PGL_3(K)$.
+\end{proposition}
+
+\begin{proof}
+Take the frame $P_0,P_1,P_2,P_6$ (no three a block). The blocks $\{0,6,10\},\{1,2,10\}$, $\{0,2,11\},\{1,6,11\}$ and $\{0,1,12\},\{2,6,12\}$ give
+\[
+P_{10}=(0:1:1),\quad P_{11}=(1:0:1),\quad P_{12}=(1:1:0).
+\]
+Since $\{10,11,12\}$ is not a block, $0\ne\det(P_{10},P_{11},P_{12})=2$. So $\chr K\ne2$; this is the Fano obstruction.
+
+$P_7$ lies on the block line $P_{11}P_{12}$ and $P_7\ne P_{11}$, so $P_7=(t+1:1:t)$ for some $t\in K$. Since $\{0,1,7\}$ is not a block, $0\ne\det(P_0,P_1,P_7)=\pm t$, so $t\ne0$. Successively:
+\begin{align*}
+P_8&=P_1P_7\cap P_{10}P_{11}=(t+1:-1:t),\\
+P_9&=P_0P_8\cap P_2P_7\sim(t+1:1:-t),\\
+P_3&=P_1P_9\cap P_6P_7\sim(t+1:1-2t^2:-t),\\
+P_0P_7\cap P_3P_{10}&=-(t-1)\,(t+1:2t+1:t(2t+1)),\quad\text{so}\quad P_4\sim(t+1:2t+1:t(2t+1)).
+\end{align*}
+Here $\{0,3,7\}$ is not a block, so $0\ne\det(P_0,P_3,P_7)=\pm2t(t-1)(t+1)$, and $t\ne\pm1$.
+
+The block $\{4,9,11\}$ gives $0=\det(P_4,P_9,P_{11})=\pm2t(3t+2)$, hence $3t=-2$. In particular $\chr K\ne3$, since otherwise $3t+2=2\ne0$.
+
+The block $\{3,8,12\}$ gives $0=\det(P_3,P_8,P_{12})=\pm2t(t^2+t+1)$, hence $t^2+t+1=0$. Then
+\[
+0=9(t^2+t+1)=(3t)^2+3(3t)+9=4-6+9=7,
+\]
+so $\chr K=7$ and $t=-2/3=4$.
+
+Given $t$, every remaining point is determined as an intersection of two block lines through already placed points. In order these are $P_8,P_9,P_3,P_4$, and $P_5=P_2P_8\cap P_3P_{11}$. So the realization is unique up to the normalization.
+\end{proof}
+
+\begin{proposition}\label{prop:B}
+If Layout B is realizable over $K$, then $\chr K=11$. Moreover, the realization is unique up to $\PGL_3(K)$.
+\end{proposition}
+
+\begin{proof}
+Take the frame $P_0,P_3,P_4,P_6$. The blocks $\{0,3,10\},\{4,6,10\}$ give $P_{10}=(1:1:0)$.
+
+$P_7$ lies on the block line $P_0P_6$, so $P_7=(t+1:1:1)$. Since $\{3,6,7\}$ is not a block, $0\ne\det(P_3,P_6,P_7)=\pm t$. Successively:
+\begin{align*}
+P_8&=P_3P_6\cap P_4P_7\sim(t+1:1:t+1),\qquad P_9=P_0P_4\cap P_3P_7\sim(t+1:0:1),\\
+P_{11}&=P_0P_8\cap P_3P_4\sim(0:1:t+1),\\
+P_{12}&=P_6P_9\cap P_7P_{11}\sim\big((t+1)(t^2+t+1):(t+1)^2:2t^2+2t+1\big),\\
+P_1&=P_0P_{12}\cap P_7P_{10}\sim\big((2t+1)(t^2+t+1):(t+1)^2:2t^2+2t+1\big).
+\end{align*}
+The block $\{8,10,12\}$ gives $0=\det(P_8,P_{10},P_{12})=\pm t(t^3-t-1)$, so $t^3=t+1$. The block $\{1,9,11\}$ gives
+\[
+0=\det(P_1,P_9,P_{11})=\pm(t^2+t+1)(t^2+3t+1).
+\]
+
+If $t^2+t+1=0$, then $t^3-1=(t-1)(t^2+t+1)=0$, so $t+1=t^3=1$ and $t=0$, a contradiction.
+
+Hence $t^2+3t+1=0$. Since $t^3-8t-3=(t-3)(t^2+3t+1)$, we get $t^3=8t+3$, and with $t^3=t+1$ this gives $7t=-2$. Therefore
+\[
+0=49(t^2+3t+1)=(7t)^2+21(7t)+49=4-42+49=11,
+\]
+so $\chr K=11$ and $t=-2/7=6$.
+
+Uniqueness: $P_2=P_1P_8\cap P_3P_{12}$ and $P_5=P_1P_6\cap P_2P_7$ are then determined.
+\end{proof}
+
+\begin{proof}[Proof of the Main Theorem]
+By Lemmas~\ref{lem:dual} and~\ref{lem:reduction}, an arrangement as in the theorem over $K$ is the same as a realization over $K$ of some layout. By Proposition~\ref{prop:267} we may assume that the layout is one of the $267$ listed. For $265$ of them, Section~\ref{sec:certs} provides a certificate excluding every characteristic: $27$ by an identically vanishing non-block determinant (Theorem~\ref{thm:cert}(a)) and $238$ by a rational identity together with mod-$p$ identities for every prime dividing its denominator (Theorem~\ref{thm:cert}(b)). The remaining two lift certificates, for Layouts A and B, exclude every characteristic except $7$ and $11$ respectively. For Layouts A and B, Propositions~\ref{prop:A} and~\ref{prop:B} restrict the characteristic to $7$ and $11$ respectively. The certificates of Section~\ref{sec:certs} independently exclude every other characteristic for these two layouts. Existence and the statements about double and higher points are Proposition~\ref{prop:exist}. Uniqueness up to projective equivalence and relabelling follows because only one layout is realizable in each characteristic, and Propositions~\ref{prop:A} and~\ref{prop:B} show that its realization is unique.
+\end{proof}
+
+%=====================================================================
+\section{Certificate methodology and statistics}\label{sec:certs}
+
+For each layout we chose a frame and a plan with at most two parameters, picking the plan whose block determinants were smallest. A layout gets a \emph{forced-collinearity} certificate if some $N_T$ vanishes identically. Otherwise we choose a product $M$ of irreducible factors of non-block determinants, kept small greedily by an ideal-membership test. We then compute cofactors for $(\ast)$ over $\Q$ with Singular's \texttt{lift}~\cite{Singular}, and separately over $\F_p$ for each prime $p$ dividing the common denominator $D$. If a prime remained uncovered with the reduced $M$, we retried with all factors (needed for $16$ layouts, all for $p=2$).
+
+Generation used sympy~\cite{sympy} and Singular~\cite{Singular}. \emph{Verification uses neither.}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+& $C_6$ & $2C_3$ & bowtie\\
+\midrule
+forced collinearity, Thm.~\ref{thm:cert}(a) & 19 & 6 & 2\\
+Nullstellensatz certificate, Thm.~\ref{thm:cert}(b) & 172 & 26 & 42\\
+\bottomrule
+\end{tabular}
+\caption{Certificate kinds. Of the $240$ certificates of kind (b), $65$ have $D=1$. The others need mod-$p$ certificates for $41$ distinct primes in total, between $2$ and $2\,035\,756\,033$. $261$ plans use two parameters and $6$ use one.}
+\label{tab:certs}
+\end{table}
+
+The $27$ layouts of kind (a) are excluded by an incidence theorem valid in every characteristic. Their plan forces three points that do not form a block onto a line.
+
+The standalone checker \texttt{checks/check\_certs.py} (Python standard library only, exact \texttt{int}/\texttt{Fraction} arithmetic) re-checks all $267$ records in about $10$ seconds. Its result is one JSON object with one entry per layout: the kind of its record, the witness triple for a forced-collinearity record and, for a lift record, $D$, the prime divisors of $D$, the primes with a verified mod-$p$ identity and the derived residual set. It also lists missing records and errors (both empty for the supplied file), and its summary field is
+\begin{verbatim}
+"not_excluded": {"184": [7], "192": [11]}
+\end{verbatim}
+In other words, it reports exactly the two exceptions found by hand in Section~\ref{sec:hand}. The certificate file is $2.1$\,MB of JSON lines.
+
+%=====================================================================
+\section{The formal proof in Lean 4}\label{sec:lean}
+
+The Main Theorem is formalized in Lean~4 (version 4.37.0) with Mathlib (commit \texttt{6766d27c}). The formalization is in the directory \texttt{formal/} of the repository. It has no \texttt{sorry}, no \texttt{native\_decide} and no axioms of its own. For each of the four theorems below, \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, the standard axioms of Lean and Mathlib. All finite computations are evaluated by the kernel (\texttt{decide +kernel}), not by compiled code.
+
+\subsection{Statements}
+A line is represented by its dual point in \texttt{ℙ K (Fin 3 → K)}, the Mathlib projectivization of $K^3$, and a point $p$ lies on line $\ell_i$ iff \texttt{p.orthogonal (ℓ i)}, i.e.\ the dot product of representatives is $0$. Write $\mathrm{T}(\ell)$ for the hypothesis that $\ell$ is injective and
+{\small
+\begin{verbatim}
+{p : ℙ K (Fin 3 → K) | {i : Fin 13 | p.orthogonal (ℓ i)}.ncard = 3}.encard = 24
+\end{verbatim}
+}
+(exactly $24$ points lie on exactly three of the lines; \texttt{encard} is the cardinality in $\mathbb N\cup\{\infty\}$, so infinitely many such points are excluded). For every field \texttt{K : Type}:
+\begin{itemize}
+\item \texttt{TL.main\_theorem}: $(\exists\,\ell : \texttt{Fin 13} \to \texttt{ℙ K (Fin 3 → K)},\ \mathrm{T}(\ell)) \iff$ \texttt{ringChar K = 7 ∨ ringChar K = 11}.
+\item \texttt{TL.uniqueness}: if \texttt{ringChar K} is $7$ or $11$ and $\mathrm{T}(\ell)$, $\mathrm{T}(\ell')$, then there are a permutation $\sigma$ of \texttt{Fin 13} and \texttt{G : LinearMap.GeneralLinearGroup K (Fin 3 → K)} with \texttt{ℓ' (σ i) = G • ℓ i} for all $i$.
+\item \texttt{TL.structure\_facts}: if $\mathrm{T}(\ell)$, every point lies on at most $3$ of the lines and exactly $6$ points lie on exactly $2$.
+\item \texttt{TL.prime\_field\_model}: if \texttt{ringChar K} is $7$ or $11$ and $\mathrm{T}(\ell)$, then $\ell$ is related, as in \texttt{TL.uniqueness}, to an arrangement whose lines have integer coordinates (hence coordinates in the prime field).
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\caption{Statements of this paper and their formal status.}\label{tab:lean}
+\begin{tabular}{p{0.34\textwidth}p{0.27\textwidth}p{0.29\textwidth}}
+\toprule
+Statement & Lean & Status \\
+\midrule
+Main Theorem: existence iff $\chr K\in\{7,11\}$ & \texttt{TL.main\_theorem} & kernel-checked \\
+Main Theorem: uniqueness & \texttt{TL.uniqueness} & kernel-checked (form (b) below) \\
+Main Theorem: defined over the prime field & \texttt{TL.prime\_field\_model} & kernel-checked \\
+Main Theorem: $6$ double points, no point of multiplicity $\ge4$ & \texttt{TL.structure\_facts} & kernel-checked \\
+Lemma~\ref{lem:reduction} (reduction) & \texttt{Bridge} & kernel-checked, as a step \\
+Prop.~\ref{prop:267}: every layout is isomorphic to one of the $267$ & \texttt{Search}, \texttt{SAll} & kernel-checked, by a different method \\
+Prop.~\ref{prop:267}: the $267$ are pairwise non-isomorphic; counts by leave; $|\Aut|$ & --- & not formalized (not needed) \\
+Lemmas~\ref{lem:frame}, \ref{lem:seq}, Theorem~\ref{thm:cert} & \texttt{Plan}, \texttt{Realize}, \texttt{Cert}, \texttt{CAll} & kernel-checked \\
+Props.~\ref{prop:A}, \ref{prop:B} (hand proofs) & \texttt{Uniq}, \texttt{UData}, \texttt{Unique} & conclusion kernel-checked, by a different method \\
+Prop.~\ref{prop:exist} (constructions) & \texttt{Geo}, \texttt{Main} & kernel-checked \\
+Corollary~\ref{cor:T3} ($T_3(13)=24$) & --- & not formalized \\
+Remark~\ref{rem:affine} (affine version) & --- & not formalized \\
+Section~\ref{sec:certs} statistics, small-field search & --- & not formalized (descriptive) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Architecture}
+The proof is a chain of five parts (about $3{,}200$ lines of hand-written Lean and about $11$\,MB of generated data, all checked by the kernel).
+\begin{enumerate}
+\item \emph{Bridge.} Incidence counting turns an arrangement with $\mathrm{T}(\ell)$ into an abstract configuration on $\{0,\dots,12\}$ with six uncovered pairs, and proves that no point lies on four lines (the parity argument of Lemma~\ref{lem:reduction}).
+\item \emph{Classification.} A search tree with $10{,}201$ nodes, in which isomorphic branches are merged, is stored as data and checked by a verified checker. It proves that every configuration is isomorphic to one of the $267$ layouts of \texttt{data/layouts13\_24.txt} (the Lean list is identical, in the same order). This replaces the orbit-counting identity of Section~\ref{sec:classification}.
+\item \emph{Elimination.} Plans and their soundness (Lemmas~\ref{lem:frame}, \ref{lem:seq}) are formalized, and each of the $267$ certificates of Section~\ref{sec:nonreal} (the vanishing determinants, the integer identity and the identities modulo $p$) is checked in Lean as a polynomial identity, by a Kronecker substitution that turns it into an identity of integers; the soundness of this test is proved. Every layout other than \#184 and \#192 has no realization over any field; a realization of \#184 forces $7=0$ and one of \#192 forces $11=0$.
+\item \emph{Existence.} Explicit integer coordinates (in \texttt{Main.lean}; they differ from those printed in Section~\ref{sec:constructions} but realize the same layouts) are checked modulo $7$ and $11$, and the count of exactly $24$ triple points is proved over every field of the given characteristic.
+\item \emph{Uniqueness.} New certificates of ideal membership modulo $p$ show that, after normalizing a projective frame, the plan parameters are forced: $(s,t)=(1,-2)$ in characteristic $7$ and $(s,t)=(-3,-4)$ in characteristic $11$. This replaces the hand computations of Section~\ref{sec:hand}.
+\end{enumerate}
+The Python scripts in \texttt{formal/gen/} that generated the search tree and the certificates are not trusted: the Lean kernel checks the data they produced.
+
+\subsection{What must be trusted}
+The Lean kernel, the Lean compiler front end that elaborates the files, and the Mathlib definitions used in the statements (projectivization, \texttt{orthogonal}, \texttt{ringChar}, \texttt{Set.ncard}, \texttt{Set.encard}, the general linear group and its action). The reader must also check that the four Lean statements above express the Main Theorem; Table~\ref{tab:lean} and the remarks below record where they differ in form.
+
+\subsection{Limitations of the formal statement}
+\begin{enumerate}
+\item[(a)] The field is \texttt{K : Type}, i.e.\ in Lean's lowest universe. Every field that arises in ordinary mathematics can be taken there; the formalization does not state the theorem for fields in higher universes.
+\item[(b)] Uniqueness is stated with a linear automorphism $G$ of $K^3$ acting on the coordinates of the lines (the dual points). The corresponding projective transformation of the plane is induced by the inverse transpose of $G$; this standard translation is not formalized.
+\item[(c)] Corollary~\ref{cor:T3} uses the upper bound $T_3(13)\le24$ of~\cite{KST}, which is not formalized. Remark~\ref{rem:affine} and the statistics of Section~\ref{sec:certs} are not formalized either.
+\item[(d)] For Proposition~\ref{prop:267} and Section~\ref{sec:hand} the formal proof uses other certified computations than the written proof (see parts 2 and 5). The written arguments there are therefore corroborated, but not literally formalized; the theorem does not depend on them.
+\item[(e)] Rebuilding the formalization needs Mathlib at the pinned commit; the from-scratch build for release v1.0.0 took $56$ minutes on one core (\texttt{logs/lean\_build/}). Some search files need several GB of memory. See \texttt{formal/README.md}.
+\end{enumerate}
+
+%=====================================================================
+\section{How to verify}\label{sec:verify}
+
+The repository \url{https://github.com/michaelhaislip/13-line-arrangements-public} (release v1.0.0; see its \texttt{README.md}) contains the Lean formalization of Section~\ref{sec:lean}, built by \texttt{formal/build.sh}, and the computational package described here. The computational package contains the layouts, the constructions, the certificates and the checkers. The single command
+\begin{verbatim}
+bash verify_all.sh
+\end{verbatim}
+needs Bash, Python~$\ge3.9$ (standard library), a C99 compiler and standard shell utilities (see \texttt{README.md}). It
+\begin{enumerate}
+\item checks SHA-256 hashes of all data, certificates, checkers and this source file;
+\item compiles and runs the decomposition counter for the three leave types (about two minutes);
+\item feeds the three counts it just computed (not stored numbers) to the census checker;
+\item runs the certificate checker, the construction checker and the hand-proof checker;
+\item checks that the tables, coordinates, leave cycles, automorphism orders and certificate statistics printed in this paper agree with the files (only these \TeX{} fields are parsed, and each compared value must also equal the value derived from the data files; prose, displayed derivations and the PDF are not compared automatically), and that the Lean file is exactly the one generated from the data;
+\item runs $89$ negative controls, $5$ positive controls and $28$ self-tests of the control harness. The expectation of every control (checker invocation, reason codes, required diagnostic details and the part of the input it must change) is fixed in the file \texttt{checks/control\_spec.json}, and the recorded evidence of each control is judged against that file. A negative control passes only if the checker exits with the rejection status, prints nothing but rejection lines whose reason codes are exactly the expected ones (with any required detail in the same line), and the harness has confirmed that the intended part of the input was changed. A positive control passes only if its complete structured result passes the same validator as the main run. The self-tests feed the harness crashes, wrong or merely similar reason codes, timeouts, contradictory output and inadequate evidence, and each must be flagged.
+\end{enumerate}
+Every checker has one output contract: either exactly one JSON result line and exit status $0$, or only rejection lines and status $2$. A separate validator (\texttt{checks/validate\_outputs.py}) parses each result completely, rejects duplicate keys, checks that every expected record is present exactly once, recomputes summaries such as the census masses and the residual primes from the individual records, and checks consistency between stages and with the input files. At the end it validates the whole run again; the theorem is printed only if this final validation passes, and skipped stages are reported explicitly. Exit status $0$ means that every required stage passed. If Lean~4 is installed, the driver also kernel-checks \texttt{lean/Constructions.lean}; this stage is optional, so whether it ran must be read from the driver's output (\texttt{Lean stage: PASSED} or \texttt{SKIPPED}). Skipping the hash or control stage gives the qualified exit status $3$ and no theorem banner. A separate script injects faults into a copy of the package to test this driver. The controls, the validator and the fault-injection tests guard against the specific failure modes they name; they are not a proof that the verification software is correct.
+
+A reader who wants to avoid our code entirely can:
+\begin{itemize}
+\item verify Section~\ref{sec:constructions} with any software or by hand ($286$ determinants mod $p$);
+\item verify Section~\ref{sec:hand} by hand;
+\item for the $27$ forced-collinearity layouts, recompute $V_q$ from the plan in any language and check that the named non-block determinant is the zero polynomial;
+\item for the $238$ other lift layouts (and, partially, for Layouts A and B), recompute $V_q$ from the plan, check each factorization $N_{T_i}=\varphi_iQ_i$, expand $(\ast)$ over $\Q$, check that $D$ is the least common multiple of its denominators, and check the identity modulo each prime $p\mid D$ that has one, with every cofactor reduced modulo $p$ first.
+\end{itemize}
+The only further input is the census of Section~\ref{sec:classification}, which any independent generator of PTS$(13,24)$ up to isomorphism can reproduce.
+
+The Lean proof is rebuilt from scratch by \texttt{formal/build.sh}, which compiles every file in dependency order with Lean~4.37.0 against Mathlib commit \texttt{6766d27c} and then prints the axioms of the four main theorems. The repository's \texttt{formal/README.md} gives the setup, and \texttt{logs/lean\_build/} holds the log of the from-scratch build made for release v1.0.0.
+
+As an additional consistency check (not part of the proof), an exhaustive search over $\PP^2(\F_q)$ with the frame fixed found realizations only for $q=7$ (Layout A, exactly one) and $q=11$ (Layout B, exactly one) among $q\in\{2,3,4,5,7,8,9,11,13\}$; see \texttt{logs/bruteforce\_small\_fields\_rc3.log}.
+
+%=====================================================================
+\section{Related results}\label{sec:related}
+
+\begin{itemize}
+\item \emph{Real orchard problem.} \cite{BGS} posed the problem in its modern form, gave constructions and bounds, and left the range $22$--$24$ for $13$ points. The claims~\cite{AW,KY} are discussed in Remark~\ref{rem:real}.
+\item \emph{Arbitrary fields.} \cite{KST} introduced $T_3(s)$, determined several values, and gave an arrangement of $13$ lines with $23$ triple points over $\F_7$. Roulleau~\cite{Roulleau} constructs line arrangements with only triple points from finite-field points of a cuspidal cubic (including a rigid example with $19$ lines and $57$ triple points over $\F_{11}$).
+\item \emph{Complex arrangements.} Golla~\cite{Golla} shows by topological methods that no arrangement of $13$ complex lines has only triple points (the case $t_3=26$).
+\item \emph{Pseudolines.} Bokowski and Pokora~\cite{BP} classify extremal pseudoline arrangements for $12$ pseudolines and treat the orchard problem in that setting.
+\item \emph{Method.} The sequential construction from a frame follows~\cite[Prop.~6.3]{DFHHPRT}, which studies Seshadri constants of arrangements of at most $12$ lines and finds a characteristic-$7$ phenomenon for $16$ lines. That paper does not treat $13$ lines with $24$ triple points.
+\end{itemize}
+
+%=====================================================================
+\section{Limitations and extensions}\label{sec:limits}
+
+\begin{itemize}
+\item \emph{Computer assistance and formal proof.} The Main Theorem is kernel-checked in Lean~4 (Section~\ref{sec:lean}); the trusted base and the differences in form between the Lean statements and the theorem as written are listed there. Corollary~\ref{cor:T3} rests in addition on the unformalized bound of~\cite{KST}, and Remark~\ref{rem:affine} is not formalized. The Python checkers of Section~\ref{sec:verify} are short and use exact arithmetic, but they are not formally verified; they are an independent computational route, not part of the formal proof.
+\item \emph{Real case.} Our result says nothing about $23$ triple points over $\mathbb R$; see Remark~\ref{rem:real}.
+\item \emph{Extensions.} The same pipeline (pair-count reduction, census with orbit-counting check, plans and certificates) applies to other $(s,t)$ for which the number of partial triple systems is small. We expect it to be infeasible for KST's question about $17$ lines with at least $41$ triple points, where the number of labelled systems is very large.
+\item \emph{Realization spaces.} Propositions~\ref{prop:A} and~\ref{prop:B} show that over any field of the relevant characteristic each of the two layouts has exactly one realization by $K$-rational points up to projective equivalence, and that it is defined over the prime field (we make no scheme-theoretic statement). It would be interesting to explain the primes $7$ and $11$ conceptually, for instance via a group action on the layouts.
+\end{itemize}
+
+%=====================================================================
+\section{Authorship and AI-assistance disclosure}\label{sec:ai}
+
+Michael Haislip initiated and coordinated this research as an independent researcher: he chose the research programme, set its scope and release criteria, directed the work and authorized its publication. He did not carry out the mathematical validation. All mathematical exploration, programming, computation, certificate generation, the Lean formalization, the verification code and the drafting of this manuscript were done by an AI system, Claude (Anthropic; model Claude Opus 5.5), working as an agent under his direction. The AI system is not an author.
+
+The result was found during a bounded feasibility study of the classical orchard problem. An exhaustive enumeration of the $267$ layouts was followed by realizability tests over finite fields and over $\Q$. The hand proofs in Section~\ref{sec:hand} were extracted from computer algebra explorations and then re-checked symbolically by independent code. The Lean formalization was written afterwards.
+
+The evidence for the theorem is of four kinds, and we keep them apart. \emph{Kernel-checked:} the Main Theorem, in the form stated in Section~\ref{sec:lean}, is proved in Lean~4 with Mathlib and checked by the Lean kernel, with only Lean's standard axioms. \emph{Exact computation:} independently of Lean, the decomposition counts, the census, the $267$ certificates, the constructions and the formulas of Section~\ref{sec:hand} are checked by the supplied Python and C programs in exact arithmetic. \emph{Independent reproduction:} independent AI agents (a fresh Claude agent and, for three successive revisions of the computational package, a Codex agent) re-derived the census, the certificates, the hand-proof computations and the constructions with their own code and obtained the same results. \emph{Independent AI review:} the same agents read the written arguments of Sections~\ref{sec:defs}, \ref{sec:nonreal} and~\ref{sec:hand} and found no mathematical error. These audits preceded the Lean formalization and did not review it; the formal proof is checked by the Lean kernel, and the correspondence between its statements and the Main Theorem (Table~\ref{tab:lean}) was checked by the AI system that wrote it. No human expert has reviewed the proof, and independent AI review is not equivalent to conventional peer review. Corollary~\ref{cor:T3} and Remark~\ref{rem:affine} rest on written arguments only (and on~\cite{KST}).
+
+%=====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AW} Artificial Wasteland, \emph{orchard-15} (repository directory with SAT/DRAT certificates for orchard values $t_3(13)$--$t_3(15)$), \url{https://github.com/artwasteland/Maths}, September 2026. Unrefereed.
+
+\bibitem{BP} J.~Bokowski and P.~Pokora, On the Sylvester--Gallai and the orchard problem for pseudoline arrangements, doi:10.1007/s10998-017-0224-x; arXiv:1607.05864.
+
+\bibitem{BGS} S.~A.~Burr, B.~Gr\"unbaum and N.~J.~A.~Sloane, The orchard problem, \emph{Geometriae Dedicata} \textbf{2} (1974).
+
+\bibitem{CR} C.~J.~Colbourn and A.~Rosa, \emph{Triple Systems}, Oxford University Press, 1999.
+
+\bibitem{DFHHPRT} M.~Dumnicki, \L.~Farnik, K.~Hanumanthu, B.~Harbourne, P.~Pokora, J.~Ro\'e and H.~Tutaj-Gasi\'nska, Seshadri constants of singular loci of line arrangements with at most twelve lines, arXiv:2611.03797, November 2026.
+
+\bibitem{Golla} M.~Golla, On line arrangements with odd multiplicities, \emph{New York J. Math.} \textbf{30} (2024), 1643--1647.
+
+\bibitem{KST} L.~K\"uhne, T.~Szemberg and H.~Tutaj-Gasi\'nska, Line arrangements with many triple points, \emph{Rend. Circ. Mat. Palermo (2)} \textbf{73} (2024), 2501--2512; doi:10.1007/s12215-024-01047-x; arXiv:2401.14766.
+
+\bibitem{KY} ky-reflection, \emph{orchard-problem} (repository), \url{https://github.com/ky-reflection/orchard-problem}, December 2026. Unrefereed.
+
+\bibitem{Roulleau} X.~Roulleau, The cuspidal cubic and line arrangements with only triple points, arXiv:2412.19334.
+
+\bibitem{Singular} W.~Decker, G.-M.~Greuel, G.~Pfister and H.~Sch\"onemann, \textsc{Singular} 4.3.2 --- A computer algebra system for polynomial computations, \url{https://www.singular.uni-kl.de}.
+
+\bibitem{sympy} A.~Meurer et al., SymPy: symbolic computing in Python, \emph{PeerJ Comput. Sci.} \textbf{3} (2017), e103.
+
+\end{thebibliography}
+
+\end{document}
